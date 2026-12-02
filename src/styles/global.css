@@ -495,3 +495,4 @@ h1, h2, h3 { hyphens: manual; }
 @media (min-width: 1240px) { .nav { display: block; } .burger { display: none; } }
 .steps--v .step::after { left: 22px; right: auto; top: 46px; bottom: 0; width: 2px; height: auto; }
 .steps--v .step:last-child::after { display: none; }
+.hero h1 { font-size: clamp(1.9rem, 2.6vw + 1rem, 3.1rem); }
