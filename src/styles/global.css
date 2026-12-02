@@ -576,3 +576,6 @@ main .head > .eyebrow::before { content: counter(sec, decimal-leading-zero); wid
 .pband .photo { margin: 0; } .pband .photo:first-child { grid-column: 1 / -1; }
 @media (min-width: 800px) { .pband { grid-template-columns: 1.6fr 1fr 1fr; } .pband .photo:first-child { grid-column: auto; } .pband .photo img { aspect-ratio: auto; height: 300px; } }
 .fine .icon, .prose a .icon { display: inline-block; vertical-align: -3px; }
+/* Raster entfernt */
+.hero, .phero { background-image: linear-gradient(180deg, #e1e5ef 0%, #f3f5f9 100%); background-size: auto; }
+.sec--dark, .tool, .side-card, .feat, .haus__fig { background-image: none; }
