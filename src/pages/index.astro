@@ -11,6 +11,12 @@ import * as sc from '../lib/schema';
 import city from '../assets/city.jpg';
 import keys from '../assets/keys.jpg';
 import room from '../assets/sunny_room.jpg';
+import sky from '../assets/sky.jpg';
+import building from '../assets/building.jpg';
+import meeting from '../assets/meeting.jpg';
+import Kennzahlen from '../components/Kennzahlen.astro';
+import Haus from '../components/Haus.astro';
+const jahre = new Date().getFullYear() - 1980;
 
 const orte = await getCollection('orte');
 const featured = ['hausverwaltung-wechseln-wien', 'mindestruecklage-wohnungseigentum-2026', 'wertsicherung-mietvertrag-2026'];
@@ -43,6 +49,10 @@ const schema = [
         <div class="fcard fcard--bot"><span class="fcard__av">{H.hero.cardBottom.initials}</span><div><b>{H.hero.cardBottom.title}</b><span>{H.hero.cardBottom.text}</span></div></div>
       </figure>
     </div>
+  </section>
+
+  <section class="stats" aria-label="Kennzahlen des Unternehmens">
+    <div class="wrap"><ul>{H.stats.map((t) => <li><small>{t.tag}</small><b>{t.value.replace('{jahre}', String(jahre))}</b><span>{t.label}</span></li>)}</ul></div>
   </section>
 
   <section class="trust" aria-label="Auf einen Blick">
@@ -120,9 +130,16 @@ const schema = [
           </article>
         ))}
       </div>
+      <div class="pband">
+        <figure class="photo"><Image src={building} alt="Wohnhausanlage mit Balkonen" widths={[640, 1000]} sizes="(min-width: 800px) 540px, 92vw" /><figcaption>Wohnungseigentum</figcaption></figure>
+        <figure class="photo"><Image src={meeting} alt="Besprechung von Unterlagen am Tisch" widths={[480, 800]} sizes="(min-width: 800px) 340px, 46vw" /><figcaption>Abrechnung & Vorausschau</figcaption></figure>
+        <figure class="photo"><Image src={keys} alt="Schlüssel und Taschenrechner" widths={[438]} sizes="(min-width: 800px) 340px, 46vw" /><figcaption>Übergabe</figcaption></figure>
+      </div>
       <p class="fine">{H.compare.footnote} Technische und allgemeine Verwaltung sind im Honorar enthalten. <a href="/leistungen/" style="color:var(--primary);font-weight:600">Alle Leistungen ansehen</a></p>
     </div>
   </section>
+
+  <Haus />
 
   <section class="sec sec--dark" id="ablauf">
     <div class="wrap">
@@ -140,7 +157,7 @@ const schema = [
   <section class="sec">
     <div class="wrap why">
       <div class="why__media">
-        <figure class="fig rv"><Image src={keys} alt={H.why.imageAlt} widths={[438]} sizes="(min-width: 960px) 420px, 92vw" /><figcaption><Icon name="pin" /> {H.why.imageCaption}</figcaption></figure>
+        <figure class="fig rv"><Image src={sky} alt={H.why.imageAlt} widths={[480, 800]} sizes="(min-width: 960px) 420px, 92vw" /><figcaption><Icon name="pin" /> {H.why.imageCaption}</figcaption></figure>
       </div>
       <div>
         <div class="head" style="margin-bottom:34px"><p class="eyebrow">{H.why.eyebrow}</p><h2>{H.why.h2}</h2><p>{H.why.lead}</p></div>
@@ -181,7 +198,9 @@ const schema = [
     </div>
   </section>
 
-  <section class="sec sec--alt">
+  <Kennzahlen />
+
+  <section class="sec">
     <div class="wrap">
       <div class="head"><p class="eyebrow">Ratgeber</p><h2>Wissen für Eigentümer</h2><p>Fristen, Beträge und Indexzahlen – aktuell und verständlich.</p></div>
       <div class="grid grid--4">
@@ -192,7 +211,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="sec" id="faq">
+  <section class="sec sec--alt" id="faq">
     <div class="wrap">
       <div class="head"><p class="eyebrow">Häufige Fragen</p><h2>Was Eigentümer vor dem Wechsel wissen wollen</h2></div>
       <Faq items={faq} />

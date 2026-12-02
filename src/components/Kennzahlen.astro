@@ -1,0 +1,30 @@
+---
+import K from '../data/kennzahlen.json';
+import V from '../data/vpi.json';
+import Icon from './Icon.astro';
+const MON = ['Jän', 'Feb', 'März', 'Apr', 'Mai', 'Juni', 'Juli', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+const vl = `${MON[Number(V.latest.slice(5)) - 1]} ${V.latest.slice(0, 4)}`;
+const f1 = (n: number) => n.toLocaleString('de-AT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const items = [
+  { label: 'VPI 2020', value: f1((V.series as any)['2020'].months[V.latest]), unit: 'Indexpunkte', since: vl, href: '/indexzahlen/' },
+  { label: 'Inflation', value: `${f1((V.rates as any)[V.latest])} %`, unit: 'zum Vorjahresmonat', since: vl, href: '/indexzahlen/' },
+  ...K.items,
+];
+---
+<section class="sec sec--alt" id="kennzahlen">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Kennzahlen & Fristen</p><h2>Die Zahlen, mit denen wir täglich arbeiten</h2><p>Indexwerte, gesetzliche Beträge und Stichtage, die für Zinshaus-Eigentümer und Eigentümergemeinschaften in Wien zählen. Stand: {K.stand}.</p></div>
+    <div class="kpi">
+      {items.map((i) => (
+        <a class="kpi__c" href={i.href} data-track="cta_click" data-track-label={`kennzahl: ${i.label}`}>
+          <span class="kpi__l">{i.label}</span><b>{i.value}</b><span class="kpi__u">{i.unit}</span><span class="kpi__s">{i.since}</span>
+        </a>
+      ))}
+    </div>
+    <div class="spec">
+      <div class="spec__head"><span>Fristenkalender der Hausverwaltung</span><span>Rechtsgrundlage</span></div>
+      {K.fristen.map((f) => (<div class="spec__row"><b>{f.datum}</b><span>{f.was}</span><code>{f.norm}</code></div>))}
+    </div>
+    <p class="fine">Quellen: Statistik Austria, Wirtschaftskammer (Fachverband der Immobilien- und Vermögenstreuhänder), Rechtsinformationssystem des Bundes. Überblick ohne Gewähr. <a href="/ratgeber/" style="color:var(--primary);font-weight:600">Zum Ratgeber <Icon name="arrow" /></a></p>
+  </div>
+</section>

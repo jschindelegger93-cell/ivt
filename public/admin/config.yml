@@ -125,6 +125,7 @@ collections:
               - { label: Adress-Kreis im Bild, name: stamp, widget: object, fields: [{ label: Zeile 1, name: line1, widget: string }, { label: Zeile 2, name: line2, widget: string }, { label: Zeile 3 (groß), name: line3, widget: string }] }
               - { label: Karte oben, name: cardTop, widget: object, fields: [{ label: Titel, name: title, widget: string }, { label: Text, name: text, widget: string }] }
               - { label: Karte unten, name: cardBottom, widget: object, fields: [{ label: Initialen, name: initials, widget: string }, { label: Titel, name: title, widget: string }, { label: Text, name: text, widget: string }] }
+          - { label: Kennzahlenband, name: stats, widget: list, max: 4, fields: [{ label: Wert, name: value, widget: string, hint: "{jahre} = Jahre seit 1980, automatisch" }, { label: Bezeichnung, name: label, widget: string }, { label: Kleinzeile, name: tag, widget: string }] }
           - label: Trust-Leiste
             name: trust
             widget: list
@@ -195,6 +196,13 @@ collections:
             name: cta
             widget: object
             fields: [{ label: Überschrift, name: h2, widget: string }, { label: Text, name: text, widget: string }]
+      - name: kennzahlen
+        label: Kennzahlen & Fristen (Startseite)
+        file: src/data/kennzahlen.json
+        fields:
+          - { label: Stand, name: stand, widget: string, hint: "z. B. Dezember 2026" }
+          - { label: Kennzahlen, name: items, widget: list, fields: [{ label: Bezeichnung, name: label, widget: string }, { label: Wert, name: value, widget: string }, { label: Einheit, name: unit, widget: string }, { label: Gültig seit, name: since, widget: string }, { label: Link, name: href, widget: string }], hint: "VPI und Inflation kommen automatisch von Statistik Austria." }
+          - { label: Fristen, name: fristen, widget: list, fields: [{ label: Stichtag, name: datum, widget: string }, { label: Was, name: was, widget: string }, { label: Rechtsgrundlage, name: norm, widget: string }] }
       - name: faq
         label: Fragen & Antworten (global)
         file: src/data/faq.json

@@ -1,4 +1,6 @@
 ---
+import { Image as Img } from 'astro:assets';
+import ph from '../assets/karriere.jpg';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -31,7 +33,7 @@ const pos = ['Hausverwaltung', 'Buchhaltung', 'Technik', 'Assistenz', 'Hausbetre
         <div class="btns"><button class="btn btn--dark btn--lg" type="submit" data-track="cta_click" data-track-label="karriere: Bewerbung absenden">Bewerbung absenden <Icon name="arrow" class="icon--arrow" /></button></div>
       </form>
     </div>
-    <aside class="split__side"><div class="card">
+    <aside class="split__side"><figure class="photo"><Img src={ph} alt="Symbolbild Personalauswahl" widths={[480, 800]} sizes="(min-width: 980px) 400px, 92vw" /><figcaption>Team</figcaption></figure><div class="card">
       <h3 style="margin-top:0">Ihr Ansprechpartner</h3>
       <div class="person" style="border:0;padding:0"><span class="person__av">MK</span><div><b>Mag. Michael Koller</b><span>Prokurist</span></div></div>
       <ul class="contact-list" style="margin-top:8px"><li><Icon name="mail" /><a href={`mailto:${S.email}`}>{S.email}</a></li><li><Icon name="phone" /><a href={`tel:${S.phoneHref}`}>{S.phone}</a></li></ul>

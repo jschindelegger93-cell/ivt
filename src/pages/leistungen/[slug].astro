@@ -7,6 +7,12 @@ import Faq from '../../components/Faq.astro';
 import Cta from '../../components/Cta.astro';
 import SideCard from '../../components/SideCard.astro';
 import * as sc from '../../lib/schema';
+import { Image } from 'astro:assets';
+import sky from '../../assets/sky.jpg';
+import building from '../../assets/building.jpg';
+import meeting from '../../assets/meeting.jpg';
+import room from '../../assets/sunny_room.jpg';
+const IMG: Record<string, any> = { zinshausverwaltung: [sky, 'Innenhof eines Wiener Zinshauses', 'Zinshaus'], 'weg-verwaltung': [building, 'Wohnhausanlage mit Balkonen', 'Wohnungseigentum'], 'technische-verwaltung': [room, 'Sanierter Wohnraum', 'Erhaltung'], 'allgemeine-verwaltung': [meeting, 'Besprechung von Unterlagen', 'Verwaltung'] };
 export async function getStaticPaths() {
   const all = await getCollection('leistungen');
   return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
@@ -40,7 +46,7 @@ const schema = [sc.service(Astro.site!, path, `${d.title} in Wien`, d.answer, d.
         )}
         <div class="prose" style="margin-top:56px"><Content /></div>
       </div>
-      <div class="split__side"><SideCard who={d.who} pos={d.title} /></div>
+      <div class="split__side">{IMG[entry.id] && <figure class="photo"><Image src={IMG[entry.id][0]} alt={IMG[entry.id][1]} widths={[480, 800]} sizes="(min-width: 980px) 400px, 92vw" /><figcaption>{IMG[entry.id][2]}</figcaption></figure>}<SideCard who={d.who} pos={d.title} /></div>
     </div>
   </section>
   {d.faq.length > 0 && (

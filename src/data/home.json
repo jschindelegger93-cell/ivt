@@ -1,19 +1,19 @@
 {
   "seo": {
     "title": "Hausverwaltung Wien für Zinshaus & WEG | IVT seit 1980",
-    "description": "IVT Hausverwaltung Wien: Zinshaus- und WEG-Verwaltung mit Juristen, Technikern und Buchhaltern im Haus. Familiengeführt seit 1980. Jetzt Angebot anfragen."
+    "description": "IVT – seit 1980 eine der führenden Hausverwaltungen Wiens für Zinshaus und Wohnungseigentum. Juristen, Techniker und Buchhalter im Haus. Jetzt Angebot anfragen."
   },
   "hero": {
-    "eyebrow": "Hausverwaltung Wien · Zinshaus & Wohnungseigentum",
+    "eyebrow": "Eine der führenden Hausverwaltungen Wiens · seit 1980",
     "h1": "Ihr Haus in {guten Händen} – {persönlich} verwaltet.",
-    "lead": "Die IVT verwaltet Zinshäuser und Wohnungseigentumsanlagen in Wien: mit Juristen, Technikern und Buchhaltern im eigenen Haus, regelmäßigen Kontrollen vor Ort und einer Familie, die seit 1980 dafür einsteht.",
+    "lead": "Die IVT verwaltet seit 1980 Zinshäuser und Wohnungseigentumsanlagen in Wien: mit Juristen, Technikern und Buchhaltern im eigenen Haus, regelmäßigen Kontrollen vor Ort und einem Leistungsverzeichnis, das Technik und Verwaltung vollständig abdeckt.",
     "cta": "Kostenloses Angebot anfragen",
     "cta2": "Verwalterwechsel in 4 Schritten",
     "cta2Href": "/hausverwaltung-wechseln/",
     "bullets": [
-      "Antwort innerhalb eines Werktags",
+      "Technische und allgemeine Verwaltung im Honorar",
       "Recht, Technik und Buchhaltung im Haus",
-      "Seit 1980 in Wien-Döbling"
+      "Antwort innerhalb eines Werktags"
     ],
     "imageAlt": "Blick über die Dächer von Wien",
     "imageCaption": "Wien – hier verwaltet die IVT seit 1980 Liegenschaften",
@@ -180,8 +180,8 @@
     "eyebrow": "Warum IVT",
     "h2": "Wird Ihr Haus verwaltet – oder nur abgelegt?",
     "lead": "Eine Liegenschaft verliert an Wert, wenn niemand hinsieht. Vier Grundsätze aus unserem Leitbild sorgen dafür, dass das bei uns nicht passiert.",
-    "imageAlt": "Schlüsselübergabe",
-    "imageCaption": "Übernahme einer Liegenschaft in Wien",
+    "imageAlt": "Blick aus dem Innenhof eines Wiener Gründerzeithauses",
+    "imageCaption": "Innenhof eines Wiener Altbaus",
     "items": [
       {
         "icon": "scale",
@@ -207,8 +207,8 @@
     "source": "Quelle: Leitbild der I.V.T. Immobilien-, Treuhand- und Verwaltungsges.m.b.H."
   },
   "about": {
-    "eyebrow": "Die Menschen dahinter",
-    "h2": "Ein Familienunternehmen aus Döbling",
+    "eyebrow": "Unternehmen",
+    "h2": "Seit 1980 eine feste Größe der Wiener Hausverwaltung",
     "text": "1980 gründeten Monika und Werner Rudolf – beide erfahrene Immobilienkaufleute – die IVT. Seit 2001 führt Werner Rudolf das Unternehmen. Für die Gründerfamilie ist der volle Einsatz für die betreuten Liegenschaften Herzensangelegenheit, und diesen Anspruch gibt sie an jedes Teammitglied weiter.",
     "facts": [
       {
@@ -260,5 +260,27 @@
   "cta": {
     "h2": "Bereit für eine Verwaltung, die hinsieht?",
     "text": "Schildern Sie uns Ihre Liegenschaft. Sie erhalten eine persönliche Antwort – kostenlos und unverbindlich."
-  }
+  },
+  "stats": [
+    {
+      "value": "{jahre}",
+      "label": "Jahre Hausverwaltung in Wien",
+      "tag": "seit 1980"
+    },
+    {
+      "value": "3",
+      "label": "Fachdisziplinen im Haus",
+      "tag": "Recht · Technik · Buchhaltung"
+    },
+    {
+      "value": "27",
+      "label": "Leistungen im Honorar enthalten",
+      "tag": "Leistungsverzeichnis"
+    },
+    {
+      "value": "23",
+      "label": "Wiener Bezirke im Einzugsgebiet",
+      "tag": "1010–1230"
+    }
+  ]
 }

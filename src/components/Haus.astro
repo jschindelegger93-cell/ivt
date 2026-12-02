@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+const pts = [
+  { n: 1, t: 'Dach und Rauchfänge', s: 'Laufende Kontrolle des Gebäudezustands bei regelmäßigen Begehungen.' },
+  { n: 2, t: 'Fassade und Fenster', s: 'Erhaltung und Instandhaltung; größere Arbeiten mit Kostenvoranschlägen aufbereitet.' },
+  { n: 3, t: 'Aufzug und Anlagen', s: 'Wartungs- und Serviceverträge, behördlich vorgeschriebene Überprüfungen.' },
+  { n: 4, t: 'Steigleitungen', s: 'Gebrechen beheben lassen, Versicherungsmaßnahmen veranlassen, Schadensfall abwickeln.' },
+  { n: 5, t: 'Stiegenhaus und Allgemeinflächen', s: 'Reinigung mit Leistungskatalog, Ausschreibung und Vergabe.' },
+  { n: 6, t: 'Heizung und Haustechnik', s: 'Haustechnische Betreuung, Kostenoptimierung, Grundlagen für die Abrechnung.' },
+];
+const win = (x: number, y: number) => `<rect x="${x}" y="${y}" width="24" height="40"/><path d="M${x + 12} ${y}v40M${x} ${y + 14}h24"/>`;
+const floors = [205, 280, 355];
+const cols = [132, 182, 348, 382];
+---
+<section class="sec" id="technik">
+  <div class="wrap haus">
+    <div>
+      <div class="head" style="margin-bottom:28px"><p class="eyebrow">Technische Verwaltung</p><h2>Was wir an Ihrem Haus im Blick haben</h2><p>Vom Dach bis zum Keller: sechs Bereiche, die über Wert und Kosten einer Liegenschaft entscheiden – und die wir vor Ort kontrollieren.</p></div>
+      <ol class="haus__list">
+        {pts.map((p) => <li><span class="haus__n">{String(p.n).padStart(2, '0')}</span><div><b>{p.t}</b><span>{p.s}</span></div></li>)}
+      </ol>
+      <p style="margin-top:26px"><a class="tlink" href="/leistungen/technische-verwaltung/">Technische Verwaltung im Detail <Icon name="arrow" /></a></p>
+    </div>
+    <figure class="haus__fig" aria-hidden="true">
+      <svg viewBox="0 0 520 590" role="img">
+        <g class="hz-grid"><path d="M0 560h520" /></g>
+        <g class="hz-dim">
+          <path d="M60 130v430M54 130h12M54 560h12" /><text x="46" y="350" transform="rotate(-90 46 350)">SCHNITT A–A · GRÜNDERZEITHAUS</text>
+          <path d="M110 578h300M110 572v12M410 572v12" /><text x="260" y="574" text-anchor="middle">STRASSENFRONT</text>
+        </g>
+        <g class="hz-b">
+          <path d="M110 195 140 122h240l30 73z" /><rect x="330" y="96" width="22" height="26" /><rect x="168" y="102" width="16" height="20" />
+          <rect x="110" y="195" width="300" height="305" />
+          <path d="M110 270h300M110 345h300M110 420h300" />
+          <rect x="110" y="500" width="300" height="60" class="hz-dash" />
+          <g set:html={floors.map((y) => cols.map((x) => win(x, y + 18)).join('')).join('')} />
+          <g set:html={[132, 182, 382].map((x) => win(x, 440)).join('')} />
+          <path d="M232 500v-58a28 28 0 0 1 56 0v58" /><path d="M260 414v86" />
+          <rect x="300" y="195" width="34" height="305" class="hz-dash" /><rect x="304" y="290" width="26" height="40" class="hz-fill" />
+          <path d="M226 270v-75M226 345v-75M226 420v-75" class="hz-dash" />
+          <circle cx="150" cy="530" r="16" /><path d="M166 530h60V500" class="hz-pipe" /><path d="M226 500V195" class="hz-pipe" />
+        </g>
+        <g class="hz-pt">
+          <g><path d="M260 150h170" /><circle cx="440" cy="150" r="15" /><text x="440" y="155">1</text></g>
+          <g><path d="M410 235h30" /><circle cx="455" cy="235" r="15" /><text x="455" y="240">2</text></g>
+          <g><path d="M334 310h106" /><circle cx="455" cy="310" r="15" /><text x="455" y="315">3</text></g>
+          <g><path d="M226 385H96" /><circle cx="85" cy="385" r="15" /><text x="85" y="390">4</text></g>
+          <g><path d="M260 470h180" /><circle cx="455" cy="470" r="15" /><text x="455" y="475">5</text></g>
+          <g><path d="M134 530H96" /><circle cx="85" cy="530" r="15" /><text x="85" y="535">6</text></g>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>

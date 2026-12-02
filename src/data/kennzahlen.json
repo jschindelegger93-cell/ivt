@@ -1,0 +1,16 @@
+{
+  "stand": "Dezember 2026",
+  "items": [
+    { "label": "Richtwert Wien", "value": "€ 6,74", "unit": "pro m² und Monat", "since": "seit 1.4.2026", "href": "/ratgeber/richtwert-kategoriebetraege-wien-2026/" },
+    { "label": "Kategorie A", "value": "€ 4,51", "unit": "pro m² und Monat", "since": "seit 1.4.2026", "href": "/ratgeber/richtwert-kategoriebetraege-wien-2026/" },
+    { "label": "Mindestrücklage WEG", "value": "€ 1,12", "unit": "pro m² und Monat", "since": "seit 1.1.2026", "href": "/ratgeber/mindestruecklage-wohnungseigentum-2026/" }
+  ],
+  "fristen": [
+    { "datum": "1. Jänner", "was": "Valorisierung der Mindestrücklage im Wohnungseigentum (alle zwei Jahre, zuletzt 2026)", "norm": "§ 31 WEG" },
+    { "datum": "1. April", "was": "Anpassung von Richtwert, Kategoriebeträgen und wertgesicherten Wohnungsmieten", "norm": "RichtWG · MieWeG" },
+    { "datum": "30. Juni", "was": "Betriebskostenabrechnung im Zinshaus und Jahresabrechnung im Wohnungseigentum (bei Abrechnung nach Kalenderjahr)", "norm": "§ 21 MRG · § 34 WEG" },
+    { "datum": "30. September", "was": "Letzter Tag für die Kündigung der Hausverwaltung zum Jahresende (unbefristeter Vertrag)", "norm": "§ 21 WEG" },
+    { "datum": "31. Dezember", "was": "Vorausschau für das Folgejahr liegt den Eigentümern vor", "norm": "§ 20 WEG" },
+    { "datum": "alle 2 Jahre", "was": "Eigentümerversammlung", "norm": "§ 25 WEG" }
+  ]
+}

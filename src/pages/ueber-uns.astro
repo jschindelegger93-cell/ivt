@@ -6,12 +6,12 @@ import Icon from '../components/Icon.astro';
 import Cta from '../components/Cta.astro';
 import H from '../data/home.json';
 import { S } from '../lib/site';
-import room from '../assets/sunny_room.jpg';
+import room from '../assets/building.jpg';
 const crumbs = [{ name: 'Über uns', url: '/ueber-uns/' }];
 const answer = `Die ${S.name} ist eine familiengeführte Hausverwaltung in Wien-Döbling. Sie wurde 1980 von Monika und Werner Rudolf gegründet und wird seit 2001 von Werner Rudolf geführt. Im Team arbeiten Juristen, Techniker und Buchhalter zusammen.`;
 ---
 <Base title="Über uns | Familiengeführte Hausverwaltung seit 1980 | IVT" description="Die IVT Hausverwaltung in Wien-Döbling: 1980 von Monika und Werner Rudolf gegründet, heute mit Juristen, Technikern und Buchhaltern im Team." crumbs={crumbs} pageType="AboutPage">
-  <PageHero crumbs={crumbs} eyebrow="Über uns" h1="Seit 1980 für Wiener Häuser da – {als Familie}" bullets={['Gegründet 1980', 'Familiengeführt', 'Kanzlei in Döbling']}>
+  <PageHero crumbs={crumbs} eyebrow="Über uns" h1="Seit 1980 eine {feste Größe} der Wiener Hausverwaltung" bullets={['Gegründet 1980', 'Familiengeführt', 'Kanzlei in Döbling']}>
     <div class="answer"><b class="k">Kurz gesagt</b><p>{answer}</p></div>
   </PageHero>
 
@@ -27,7 +27,7 @@ const answer = `Die ${S.name} ist eine familiengeführte Hausverwaltung in Wien-
         </ol>
       </div>
       <div>
-        <figure class="fig" style="margin-bottom:18px"><Image src={room} alt="Heller Wohnraum" widths={[640, 906]} sizes="(min-width: 960px) 520px, 92vw" /><figcaption><Icon name="pin" /> Gut erhaltene Substanz ist das Ziel jeder Verwaltung</figcaption></figure>
+        <figure class="fig" style="margin-bottom:18px"><Image src={room} alt="Wohnhausanlage in Wien" widths={[640, 906]} sizes="(min-width: 960px) 520px, 92vw" /><figcaption><Icon name="pin" /> Wohnhausanlage – Symbolbild</figcaption></figure>
         <div class="team">{S.team.map((t) => <div class="person"><span class="person__av">{t.initials}</span><div><b>{t.name}</b><span>{t.role}{t.note ? ` · ${t.note}` : ''}</span></div></div>)}</div>
       </div>
     </div>
