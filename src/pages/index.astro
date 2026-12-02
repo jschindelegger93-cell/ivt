@@ -35,7 +35,8 @@ const schema = [
       </div>
       <figure class="hero__media">
         <Image src={city} alt={H.hero.imageAlt} widths={[400, 640, 819]} sizes="(min-width: 980px) 560px, 92vw" loading="eager" fetchpriority="high" />
-        <figcaption>{H.hero.imageCaption}</figcaption>
+        <figcaption class="sr">{H.hero.imageCaption}</figcaption>
+        <a class="stamp" href="/kontakt/" data-track="cta_click" data-track-label="hero: Adress-Kreis"><span>{H.hero.stamp.line1}</span><b>{H.hero.stamp.line2}</b><strong>{H.hero.stamp.line3}</strong></a>
         <div class="fcard fcard--top"><span class="fcard__ic"><Icon name="eye" /></span><div><b>{H.hero.cardTop.title}</b><span>{H.hero.cardTop.text}</span></div></div>
         <div class="fcard fcard--bot"><span class="fcard__av">{H.hero.cardBottom.initials}</span><div><b>{H.hero.cardBottom.title}</b><span>{H.hero.cardBottom.text}</span></div></div>
       </figure>
