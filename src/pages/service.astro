@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { S } from '../lib/site';
+const crumbs = [{ name: 'Service', url: '/service/' }];
+const downloads = [
+  { f: 'notrufliste-24h-handwerker.pdf', t: 'Notrufliste', s: 'Handwerker mit 24-Stunden-Bereitschaft' },
+  { f: 'meldezettel.pdf', t: 'Meldezettel', s: 'Formular für An- und Abmeldung des Wohnsitzes' },
+  { f: 'einziehungsauftrag.pdf', t: 'Einziehungsauftrag', s: 'Für Bestandnehmer – Vorschreibung bequem per Lastschrift' },
+  { f: 'wien-energie-ummeldung-strom-gas.pdf', t: 'Strom/Gas An- und Ummeldung', s: 'Formular von Wien Energie' },
+];
+const links = [
+  ['oesterreich.gv.at – Amtswege online', 'https://www.oesterreich.gv.at'],
+  ['Stadt Wien', 'https://www.wien.gv.at'],
+  ['wohnfonds_wien – Sanierung und Förderung', 'https://www.wohnfonds.wien.at'],
+  ['Österreichischer Verband der Immobilienwirtschaft (ÖVI)', 'https://www.ovi.at'],
+  ['Rechtsinformationssystem des Bundes (RIS)', 'https://www.ris.bka.gv.at'],
+  ['Wien Energie', 'https://www.wienenergie.at'],
+];
+---
+<Base title="Service für Bewohner: Formulare & Notrufliste | IVT Wien" description="Service der IVT Hausverwaltung: Notrufliste mit 24-Stunden-Handwerkern, Meldezettel, Einziehungsauftrag und Wien-Energie-Formular zum Download." crumbs={crumbs}>
+  <PageHero crumbs={crumbs} eyebrow="Service für Bewohner und Eigentümer" h1="Formulare und {Hilfe im Notfall}" lead="Alle wichtigen Unterlagen an einem Ort. Für alles andere erreichen Sie uns in der Kanzlei." />
+  <section class="sec"><div class="wrap split">
+    <div>
+      <div class="note" style="margin-bottom:32px"><Icon name="alert" /><div><b>Gebrechen außerhalb der Kanzleizeiten?</b> In der Notrufliste finden Sie Handwerker, die rund um die Uhr erreichbar sind. Bei Gefahr für Personen wählen Sie 122 (Feuerwehr), 133 (Polizei) oder 144 (Rettung); bei Gasgeruch 128.</div></div>
+      <p class="eyebrow">Downloads</p><h2>Formulare & Co</h2>
+      <div class="dl" style="margin-top:22px">
+        {downloads.map((d) => (
+          <a href={`/downloads/${d.f}`} download data-track="download" data-track-label={d.t}><span class="ic-box"><Icon name="file" /></span><span><b>{d.t}</b><small>{d.s} · PDF</small></span><Icon name="download" class="go" /></a>
+        ))}
+      </div>
+      <h2 style="margin-top:56px">Hilfreiche Links</h2>
+      <div class="dl" style="margin-top:22px">
+        {links.map(([t, u]) => <a href={u} target="_blank" rel="noopener" data-track="outbound_click" data-track-label={t}><span><b>{t}</b><small>{u.replace('https://www.', '')}</small></span><Icon name="external" class="go" /></a>)}
+      </div>
+    </div>
+    <aside class="split__side">
+      <div class="card">
+        <h3 style="margin-top:0">Kanzlei erreichen</h3>
+        <ul class="contact-list" style="margin-top:8px">
+          <li><Icon name="phone" /><a href={`tel:${S.phoneHref}`} data-track="phone_click" data-track-label="service">{S.phone}</a></li>
+          <li><Icon name="mail" /><a href={`mailto:${S.email}`} data-track="email_click" data-track-label="service">{S.email}</a></li>
+          <li><Icon name="clock" /><span>{S.hours.map((h) => <>{h.label}: {h.opens}–{h.closes} Uhr<br /></>)}</span></li>
+        </ul>
+        <a class="tlink" href="/kontakt/">Nachricht schreiben <Icon name="arrow" /></a>
+      </div>
+    </aside>
+  </div></section>
+</Base>

@@ -1,0 +1,52 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # KLICKDUMMY-MODUS: solange "false", sind alle Seiten noindex und robots.txt sperrt alles.
+  # BEI GO-LIVE auf "true" setzen und SITE_URL auf die echte Domain stellen.
+  PUBLIC_SITE_LIVE = "false"
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+
+# Alte URLs von ivt-hv.at (WordPress) auf die neue Struktur
+[[redirects]]
+  from = "/unternehmen/leitbild/*"
+  to = "/ueber-uns/#leitbild"
+  status = 301
+[[redirects]]
+  from = "/unternehmen/geschichte/*"
+  to = "/ueber-uns/#geschichte"
+  status = 301
+[[redirects]]
+  from = "/leitbild/*"
+  to = "/ueber-uns/#leitbild"
+  status = 301
+[[redirects]]
+  from = "/geschichte/*"
+  to = "/ueber-uns/#geschichte"
+  status = 301
+[[redirects]]
+  from = "/impressum-datenschutz/*"
+  to = "/impressum/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

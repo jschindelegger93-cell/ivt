@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import SideCard from '../../components/SideCard.astro';
+import { S, fmtDate } from '../../lib/site';
+import * as sc from '../../lib/schema';
+export async function getStaticPaths() {
+  return (await getCollection('ratgeber')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/ratgeber/${entry.id}/`;
+const crumbs = [{ name: 'Ratgeber', url: '/ratgeber/' }, { name: d.title, url: path }];
+const schema = [sc.article(Astro.site!, path, d), ...(d.faq.length ? [sc.faqPage(Astro.site!, path, d.faq)] : [])];
+---
+<Base title={d.seo.title} description={d.seo.description} crumbs={crumbs} schema={schema} noindex={d.seo.noindex}>
+  <PageHero crumbs={crumbs} eyebrow={d.category} h1={d.title}>
+    <div class="answer"><b class="k">Kurz gesagt</b><p>{d.answer}</p></div>
+    <div class="meta">
+      <span><Icon name="home" /> {S.brand}, {S.city}</span>
+      <span><Icon name="calendar" /> Zuletzt aktualisiert: <time datetime={(d.updated ?? d.date).toISOString().slice(0, 10)}>{fmtDate(d.updated ?? d.date)}</time></span>
+      <span><Icon name="clock" /> {d.readingTime}</span>
+    </div>
+  </PageHero>
+  <section class="sec"><div class="wrap split">
+    <article class="prose"><Content /></article>
+    <div class="split__side"><SideCard pos="ratgeber" title="Fragen zu Ihrer Liegenschaft?" /></div>
+  </div></section>
+  {d.faq.length > 0 && (<section class="sec sec--alt"><div class="wrap"><div class="head"><p class="eyebrow">Häufige Fragen</p><h2>Kurz beantwortet</h2></div><Faq items={d.faq} /></div></section>)}
+  <Cta pos="ratgeber" />
+</Base>

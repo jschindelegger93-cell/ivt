@@ -1,0 +1,125 @@
+---
+import Icon from './Icon.astro';
+import { S } from '../lib/site';
+const lead = S.team[0];
+const whos = [
+  { v: 'Zinshaus-Eigentümer', icon: 'building', t: 'Ich besitze ein Zinshaus', s: 'Allein- oder Miteigentum an einem Miethaus' },
+  { v: 'Wohnungseigentümer / WEG', icon: 'users', t: 'Für eine Eigentümergemeinschaft', s: 'Wohnungseigentümer, Beirat oder Eigentümervertreter' },
+  { v: 'Bauträger / Investor', icon: 'briefcase', t: 'Bauträger oder Investor', s: 'Neubau, Projekt oder mehrere Liegenschaften' },
+];
+const topics = ['Neue Hausverwaltung beauftragen', 'Verwalterwechsel', 'Sanierung oder Erhaltungsarbeiten', 'Abrechnung und laufende Kosten', 'Allgemeine Beratung'];
+const units = ['bis 10 Einheiten', '11–30 Einheiten', '31–60 Einheiten', 'über 60 Einheiten', 'weiß ich nicht'];
+const whens = ['so bald wie möglich', 'zum nächsten Jahreswechsel', 'noch offen'];
+---
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h" hidden>
+  <div class="modal__bg" data-modal-close></div>
+  <div class="modal__box">
+    <div class="modal__head">
+      <span class="ic-box"><Icon name="message" /></span>
+      <div>
+        <h2 id="modal-h">Kostenloses Angebot</h2>
+        <p>Unverbindlich · Antwort {S.responseTime}</p>
+      </div>
+      <button class="modal__x" type="button" data-modal-close aria-label="Schließen"><Icon name="x" /></button>
+    </div>
+    <div class="modal__prog" data-prog>
+      <div class="lbl"><span data-step-name>Ihre Rolle</span><span data-step-count>Schritt 1 von 5</span></div>
+      <div class="modal__bar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i></i></div>
+    </div>
+
+    <form class="modal__body" name="angebot" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="bot-field" id="modal-form" novalidate>
+      <input type="hidden" name="form-name" value="angebot" />
+      <input type="hidden" name="quelle" value="" data-source />
+      <p class="hp"><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+      <div class="mstep is-on" data-step="1" data-name="Ihre Rolle">
+        <h3>Für wen suchen Sie eine Verwaltung?</h3>
+        <p class="intro">Damit wir das Gespräch auf Ihre Situation abstimmen können.</p>
+        <div class="opts">
+          {whos.map((w) => (
+            <label class="opt"><input type="radio" name="rolle" value={w.v} required data-auto />
+              <span><i class="ic-box"><Icon name={w.icon} /></i><span><b>{w.t}</b><small>{w.s}</small></span></span>
+            </label>
+          ))}
+        </div>
+        <p style="font-size:.86rem;color:var(--muted);margin-top:16px">Sie sind Bewohner oder Mieter? <a href="/service/" style="color:var(--primary);font-weight:650">Zu Formularen und Notrufliste</a></p>
+      </div>
+
+      <div class="mstep" data-step="2" data-name="Ihr Anliegen">
+        <h3>Worum geht es?</h3>
+        <p class="intro">Mehrfachauswahl möglich.</p>
+        <div class="opts opts--sm">
+          {topics.map((t) => (<label class="opt"><input type="checkbox" name="anliegen" value={t} /><span>{t}</span></label>))}
+        </div>
+      </div>
+
+      <div class="mstep" data-step="3" data-name="Ihre Liegenschaft">
+        <h3>Wie groß ist die Liegenschaft?</h3>
+        <p class="intro">Eine grobe Angabe genügt.</p>
+        <div class="opts opts--sm opts--2">
+          {units.map((u) => (<label class="opt"><input type="radio" name="einheiten" value={u} /><span>{u}</span></label>))}
+        </div>
+        <h3 style="margin-top:26px">Ab wann soll die Verwaltung starten?</h3>
+        <div class="opts opts--sm" style="margin-top:12px">
+          {whens.map((u) => (<label class="opt"><input type="radio" name="zeitpunkt" value={u} /><span>{u}</span></label>))}
+        </div>
+      </div>
+
+      <div class="mstep" data-step="4" data-name="Adresse & Details">
+        <h3>Wo liegt das Haus?</h3>
+        <p class="intro">Alle Angaben in diesem Schritt sind freiwillig.</p>
+        <div class="form">
+          <div class="form__row">
+            <div class="field"><label for="m-plz">PLZ</label><input id="m-plz" name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="4" placeholder="z. B. 1190" /></div>
+            <div class="field"><label for="m-adr">Adresse der Liegenschaft</label><input id="m-adr" name="adresse" autocomplete="off" placeholder="Straße und Hausnummer" /></div>
+          </div>
+          <div class="field"><label for="m-msg">Was sollen wir vorab wissen?</label><textarea id="m-msg" name="nachricht" placeholder="z. B. derzeitige Verwaltung, anstehende Sanierung, Zahl der Eigentümer"></textarea></div>
+        </div>
+      </div>
+
+      <div class="mstep" data-step="5" data-name="Kontakt">
+        <h3>Wie erreichen wir Sie?</h3>
+        <p class="intro">Wir melden uns persönlich – {S.responseTime}.</p>
+        <div class="form">
+          <div class="form__row">
+            <div class="field"><label for="m-name">Name *</label><input id="m-name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="m-tel">Telefon *</label><input id="m-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required /></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label for="m-mail">E-Mail</label><input id="m-mail" name="email" type="email" inputmode="email" autocomplete="email" /></div>
+            <div class="field"><label for="m-when">Am besten erreichbar</label>
+              <select id="m-when" name="erreichbarkeit"><option>egal</option><option>vormittags</option><option>nachmittags</option></select>
+            </div>
+          </div>
+          <div class="opts opts--sm opts--2">
+            <label class="opt"><input type="radio" name="kontaktweg" value="Anruf" checked /><span>Bitte anrufen</span></label>
+            <label class="opt"><input type="radio" name="kontaktweg" value="E-Mail" /><span>Lieber per E-Mail</span></label>
+          </div>
+          <label class="consent"><input type="checkbox" name="datenschutz" value="ja" required />
+            <span>Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Details in der <a href="/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>. *</span>
+          </label>
+          <p class="form-msg" role="alert" aria-live="polite" data-msg></p>
+        </div>
+      </div>
+
+      <div class="mstep modal__done" data-step="done" tabindex="-1">
+        <div class="person__av">{lead.initials}</div>
+        <h3>Danke – Ihre Anfrage ist bei uns.</h3>
+        <p style="margin-inline:auto">Das Team der IVT meldet sich persönlich {S.responseTime} bei Ihnen.</p>
+        <ol>
+          <li>Wir sehen uns Ihre Angaben an.</li>
+          <li>Wir rufen Sie an und vereinbaren ein Erstgespräch.</li>
+          <li>Sie erhalten ein schriftliches Angebot.</li>
+        </ol>
+        <p style="margin-inline:auto">Dringend? <a href={`tel:${S.phoneHref}`} style="color:var(--primary);font-weight:650" data-track="phone_click" data-track-label="modal-danke">{S.phone}</a></p>
+        <button class="btn btn--dark" type="button" data-modal-close>Schließen</button>
+      </div>
+    </form>
+
+    <div class="modal__foot" data-foot>
+      <button class="modal__back" type="button" data-back hidden>Zurück</button>
+      <span class="modal__secure"><Icon name="lock" /> SSL-verschlüsselt · DSGVO</span>
+      <button class="btn btn--primary modal__next" type="button" data-next disabled>Weiter <Icon name="arrow" class="icon--arrow" /></button>
+    </div>
+  </div>
+</div>

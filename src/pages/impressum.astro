@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { S } from '../lib/site';
+const crumbs = [{ name: 'Impressum', url: '/impressum/' }];
+---
+<Base title="Impressum | IVT Hausverwaltung Wien" description="Impressum und Offenlegung der I.V.T. Immobilien-, Treuhand- und Verwaltungsges.m.b.H., Zehenthofgasse 14, 1190 Wien." crumbs={crumbs}>
+  <PageHero crumbs={crumbs} h1="Impressum" />
+  <section class="sec"><div class="wrap prose">
+    <h2>Medieninhaber und Diensteanbieter</h2>
+    <p><b>{S.name}</b><br />{S.street}, {S.zip} {S.city}<br />Telefon: <a href={`tel:${S.phoneHref}`}>{S.phone}</a><br />E-Mail: <a href={`mailto:${S.email}`}>{S.email}</a></p>
+    <h2>Unternehmensdaten</h2>
+    <ul>
+      <li>Firmenbuchnummer: {S.fn}</li>
+      <li>Firmenbuchgericht: [PLATZHALTER – Handelsgericht Wien bestätigen]</li>
+      <li>UID-Nummer: {S.uid}</li>
+      <li>Geschäftsführer: Werner Rudolf</li>
+      <li>Gerichtsstand: Wien</li>
+    </ul>
+    <h2>Gewerbe und Aufsicht</h2>
+    <ul>
+      <li>Berufsberechtigungen: {S.trades.join(', ')}</li>
+      <li>Aufsichtsbehörde: {S.authority}</li>
+      <li>Kammer: {S.chamber}</li>
+      <li>Rechtsvorschriften: Gewerbeordnung (abrufbar unter ris.bka.gv.at) sowie die Richtlinien der Immobilien- und Vermögenstreuhänder</li>
+    </ul>
+    <h2>Haftung und Urheberrecht</h2>
+    <p>[PLATZHALTER – Haftungsausschluss, Urheberrecht und Bildnachweise aus dem bestehenden Impressum übernehmen und rechtlich prüfen lassen.]</p>
+  </div></section>
+</Base>

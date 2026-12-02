@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { S } from '../lib/site';
+const crumbs = [{ name: 'Karriere', url: '/karriere/' }];
+const pos = ['Hausverwaltung', 'Buchhaltung', 'Technik', 'Assistenz', 'Hausbetreuung'];
+---
+<Base title="Karriere bei der IVT Hausverwaltung in Wien-Döbling" description="Arbeiten bei der IVT: familiäres Team in Wien-Döbling, abwechslungsreiche Aufgaben in Hausverwaltung, Buchhaltung und Technik. Jetzt initiativ bewerben." crumbs={crumbs}>
+  <PageHero crumbs={crumbs} eyebrow="Karriere" h1="I.V.T. – ein {sicherer Arbeitgeber}" lead="Wir suchen Menschen, die engagiert, belastbar und eigenverantwortlich arbeiten – und legen dafür Wert auf ein angenehmes, familiäres Arbeitsklima." bullets={['Familiäres Team', 'Abwechslungsreiche Aufgaben', 'Kanzlei in Döbling']} />
+  <section class="sec"><div class="wrap split">
+    <div>
+      <p class="eyebrow">Initiativbewerbung</p><h2>Bewerben Sie sich – auch ohne Ausschreibung</h2>
+      <p style="color:var(--muted)">Die Arbeit in der Hausverwaltung ist abwechslungsreich und fordernd. Sie verlangt Fingerspitzengefühl und Freude an Kommunikation. Wenn das zu Ihnen passt, freuen wir uns auf Ihre Nachricht.</p>
+      <form class="form" name="bewerbung" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="bot-field" data-ajax style="margin-top:22px">
+        <input type="hidden" name="form-name" value="bewerbung" />
+        <p class="hp"><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="form__row">
+          <div class="field"><label for="b-name">Name *</label><input id="b-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="b-pos">Gewünschte Position *</label><select id="b-pos" name="position" required>{pos.map((p) => <option>{p}</option>)}</select></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="b-tel">Telefon *</label><input id="b-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required /></div>
+          <div class="field"><label for="b-mail">E-Mail *</label><input id="b-mail" name="email" type="email" inputmode="email" autocomplete="email" required /></div>
+        </div>
+        <div class="field"><label for="b-exp">Bisherige Tätigkeiten</label><textarea id="b-exp" name="erfahrung"></textarea></div>
+        <div class="field"><label for="b-mot">Warum möchten Sie zur IVT?</label><textarea id="b-mot" name="motivation"></textarea></div>
+        <div class="field"><label for="b-start">Frühestmöglicher Eintritt</label><input id="b-start" name="eintritt" placeholder="z. B. sofort oder 1. März" /></div>
+        <label class="consent"><input type="checkbox" name="datenschutz" value="ja" required /><span>Ich stimme zu, dass meine Angaben zur Bearbeitung der Bewerbung verwendet werden. Details in der <a href="/datenschutz/">Datenschutzerklärung</a>. *</span></label>
+        <p class="form-msg" role="alert" aria-live="polite" data-msg></p>
+        <div class="btns"><button class="btn btn--dark btn--lg" type="submit" data-track="cta_click" data-track-label="karriere: Bewerbung absenden">Bewerbung absenden <Icon name="arrow" class="icon--arrow" /></button></div>
+      </form>
+    </div>
+    <aside class="split__side"><div class="card">
+      <h3 style="margin-top:0">Ihr Ansprechpartner</h3>
+      <div class="person" style="border:0;padding:0"><span class="person__av">MK</span><div><b>Mag. Michael Koller</b><span>Prokurist</span></div></div>
+      <ul class="contact-list" style="margin-top:8px"><li><Icon name="mail" /><a href={`mailto:${S.email}`}>{S.email}</a></li><li><Icon name="phone" /><a href={`tel:${S.phoneHref}`}>{S.phone}</a></li></ul>
+    </div></aside>
+  </div></section>
+</Base>

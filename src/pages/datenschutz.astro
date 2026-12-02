@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { S } from '../lib/site';
+const crumbs = [{ name: 'Datenschutz', url: '/datenschutz/' }];
+---
+<Base title="Datenschutzerklärung | IVT Hausverwaltung Wien" description="Datenschutzerklärung der I.V.T. Immobilien-, Treuhand- und Verwaltungsges.m.b.H." crumbs={crumbs}>
+  <PageHero crumbs={crumbs} h1="Datenschutzerklärung" lead="[PLATZHALTER] Diese Seite gibt die Struktur vor. Der endgültige Text ist vor dem Go-live rechtlich zu prüfen." />
+  <section class="sec"><div class="wrap prose">
+    <h2>1. Verantwortlicher</h2>
+    <p>{S.name}, {S.street}, {S.zip} {S.city}, <a href={`mailto:${S.email}`}>{S.email}</a></p>
+    <h2>2. Formulare auf dieser Website</h2>
+    <p>Wenn Sie ein Formular absenden (Angebotsanfrage, Kontakt, Bewerbung), verarbeiten wir die eingegebenen Daten ausschließlich zur Bearbeitung Ihres Anliegens. Die Übertragung erfolgt verschlüsselt. Die technische Verarbeitung erfolgt über unseren Hosting-Anbieter Netlify. [PLATZHALTER – Rechtsgrundlage, Speicherdauer, Auftragsverarbeitung]</p>
+    <h2>3. Hosting</h2>
+    <p>[PLATZHALTER – Angaben zum Hosting-Anbieter, Server-Logfiles, Drittlandübermittlung]</p>
+    <h2>4. Cookies und Reichweitenmessung</h2>
+    <p>Diese Website setzt ohne Ihre Zustimmung nur technisch notwendige Speicherungen ein (z. B. Ihre Cookie-Entscheidung). Analyse-Werkzeuge werden erst nach Ihrer Einwilligung geladen. Sie können Ihre Entscheidung jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern. [PLATZHALTER – eingesetzte Tools]</p>
+    <h2>5. Ihre Rechte</h2>
+    <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Beschwerden können Sie an die Österreichische Datenschutzbehörde richten (dsb.gv.at).</p>
+  </div></section>
+</Base>

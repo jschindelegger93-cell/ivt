@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import { fmtDate } from '../../lib/site';
+const posts = (await getCollection('ratgeber')).sort((a, b) => +b.data.date - +a.data.date);
+const crumbs = [{ name: 'Ratgeber', url: '/ratgeber/' }];
+const schema = [{ '@type': 'ItemList', name: 'Ratgeber', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/ratgeber/${p.id}/`, Astro.site).href, name: p.data.title })) }];
+---
+<Base title="Ratgeber für Eigentümer: Hausverwaltung verstehen | IVT Wien" description="Ratgeber der IVT Hausverwaltung: Verwalterwechsel, Fristen, Aufgaben der Hausverwaltung – verständlich erklärt für Eigentümer in Wien." crumbs={crumbs} schema={schema} pageType="CollectionPage">
+  <PageHero crumbs={crumbs} eyebrow="Ratgeber" h1="Wissen für Eigentümer – {klar erklärt}" lead="Kurze Antworten auf die Fragen, die Zinshaus-Eigentümer und Eigentümergemeinschaften am häufigsten stellen." />
+  <section class="sec"><div class="wrap">
+    <div class="grid grid--2">
+      {posts.map((p) => (
+        <a class="card tile rv" href={`/ratgeber/${p.id}/`}>
+          <Icon name="arrow" class="tile__go" /><span class="badge">{p.data.category}</span>
+          <h3>{p.data.title}</h3><p>{p.data.description}</p>
+          <span class="meta" style="margin-top:auto"><span><Icon name="calendar" /> {fmtDate(p.data.updated ?? p.data.date)}</span><span><Icon name="clock" /> {p.data.readingTime}</span></span>
+        </a>
+      ))}
+    </div>
+  </div></section>
+  <Cta pos="ratgeber" />
+</Base>

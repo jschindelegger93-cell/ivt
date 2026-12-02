@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { S } from '../lib/site';
+const { who = '', topic = '', title = 'Kostenloses Angebot für Ihre Liegenschaft', pos = 'seitenleiste' } = Astro.props;
+---
+<aside class="side-card">
+  <h3>{title}</h3>
+  <p>Unverbindlich · Antwort {S.responseTime} · Honorar transparent im schriftlichen Angebot.</p>
+  <button class="btn btn--primary btn--block" type="button" data-modal-open data-who={who} data-topic={topic} data-track="cta_click" data-track-label={`${pos}: Angebot anfragen`}>
+    Angebot anfragen <Icon name="arrow" class="icon--arrow" />
+  </button>
+  <a class="tel" href={`tel:${S.phoneHref}`} data-track="phone_click" data-track-label={pos}><Icon name="phone" /> {S.phone}</a>
+  <span class="secure"><Icon name="lock" /> SSL-verschlüsselt · DSGVO</span>
+</aside>

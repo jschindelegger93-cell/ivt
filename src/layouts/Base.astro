@@ -1,0 +1,179 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import Modal from '../components/Modal.astro';
+import { getCollection } from 'astro:content';
+import { S, LIVE } from '../lib/site';
+import * as sc from '../lib/schema';
+
+interface Props { title: string; description: string; crumbs?: { name: string; url: string }[]; schema?: any[]; noindex?: boolean; pageType?: string; }
+const { title, description, crumbs = [], schema = [], noindex = false, pageType = 'WebPage' } = Astro.props;
+const site = Astro.site!;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site).href;
+const leistungen = (await getCollection('leistungen')).sort((a, b) => a.data.order - b.data.order);
+const orte = await getCollection('orte');
+const services = leistungen.map((l) => ({ name: l.data.title, url: `/leistungen/${l.id}/`, description: l.data.short }));
+const graph = [
+  sc.organization(site, services),
+  sc.website(site),
+  sc.webpage(site, path, title, description, pageType, crumbs.length ? { breadcrumb: { '@id': canonical + '#breadcrumb' } } : {}),
+  ...(crumbs.length ? [{ ...sc.breadcrumb(site, crumbs), '@id': canonical + '#breadcrumb' }] : []),
+  ...schema,
+];
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+const robots = LIVE && !noindex ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, nofollow';
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <!-- KLICKDUMMY: noindex, solange PUBLIC_SITE_LIVE != "true" (netlify.toml). BEI GO-LIVE UMSTELLEN. -->
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#123c33" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_AT" />
+    <meta property="og:site_name" content={S.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.jpg', site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="geo.region" content="AT-9" />
+    <meta name="geo.placename" content="Wien" />
+    <script type="application/ld+json" set:html={jsonld} />
+    <script is:inline>document.documentElement.classList.add('js');window.dataLayer=window.dataLayer||[];</script>
+    <!-- GTM: erst nach Cookie-Einwilligung laden. Container-ID eintragen und in main.js (loadGtm) aktivieren. -->
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+
+    {S.announcement.enabled && (
+      <div class="ann" data-ann>
+        <div class="wrap ann__in">
+          <div class="ann__msgs" aria-live="off">
+            {S.announcement.messages.map((m, i) => (
+              <a class={`ann__msg ${i === 0 ? 'is-on' : ''}`} href={m.href} data-track="announcement_click" data-track-label={m.short}>
+                <Icon name={m.href.startsWith('tel:') ? 'phone' : 'arrow'} /><span class="l">{m.text}</span><span class="s">{m.short}</span>
+              </a>
+            ))}
+          </div>
+          <span class="ann__hours">{S.hoursText}</span>
+          <a class="ann__right" href={S.announcement.rightHref} data-track="announcement_click" data-track-label="bewohner"><Icon name="key" /> {S.announcement.right}</a>
+          <button class="ann__x" type="button" data-ann-close aria-label="Hinweisleiste schließen"><Icon name="x" /></button>
+        </div>
+      </div>
+    )}
+
+    <header class="hdr" data-hdr>
+      <div class="wrap hdr__in">
+        <Logo />
+        <nav class="nav" aria-label="Hauptnavigation">
+          <ul>{S.nav.map((n) => <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+        </nav>
+        <div class="hdr__act">
+          <a class="hdr__tel" href={`tel:${S.phoneHref}`} aria-label={`Anrufen: ${S.phone}`} data-track="phone_click" data-track-label="header"><Icon name="phone" /><span>{S.phone}</span></a>
+          <button class="btn btn--primary hdr__cta" type="button" data-modal-open data-track="cta_click" data-track-label="header: Kostenloses Angebot"><span class="lg">Kostenloses Angebot</span><span class="sm">Angebot</span></button>
+          <button class="burger" type="button" data-menu-open aria-label="Menü öffnen" aria-expanded="false" aria-controls="mnav"><Icon name="menu" /></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mnav" id="mnav" data-mnav role="dialog" aria-modal="true" aria-label="Menü">
+      <div class="mnav__top"><Logo /><button class="mnav__x" type="button" data-menu-close aria-label="Menü schließen"><Icon name="x" /></button></div>
+      <ul>{S.nav.map((n) => <li><a href={n.href}>{n.label}<Icon name="arrow" /></a></li>)}</ul>
+      <div class="mnav__sub"><a href="/service/">Service für Bewohner</a><a href="/faq/">Fragen & Antworten</a><a href="/karriere/">Karriere</a></div>
+      <div class="mnav__btns">
+        <a class="btn btn--outline" style="border-color:rgba(255,255,255,.6);color:#fff" href={`tel:${S.phoneHref}`} data-track="phone_click" data-track-label="menü"><Icon name="phone" /> {S.phone}</a>
+        <button class="btn btn--primary" type="button" data-modal-open data-track="cta_click" data-track-label="menü: Kostenloses Angebot">Kostenloses Angebot anfragen</button>
+      </div>
+    </div>
+
+    <main id="main"><slot /></main>
+
+    <footer class="ftr">
+      <div class="wrap">
+        <div class="ftr__grid">
+          <div class="ftr__brand">
+            <Logo />
+            <p>{S.claim}. Hausverwaltung für Zinshäuser und Wohnungseigentum in Wien – familiengeführt seit {S.founded}.</p>
+          </div>
+          <details open>
+            <summary>Kontakt</summary>
+            <ul>
+              <li><a href={`tel:${S.phoneHref}`} data-track="phone_click" data-track-label="footer"><Icon name="phone" /> {S.phone}</a></li>
+              <li><a href={`mailto:${S.email}`} data-track="email_click" data-track-label="footer"><Icon name="mail" /> {S.email}</a></li>
+              <li><span><Icon name="pin" /> {S.street}, {S.zip} {S.city}</span></li>
+              <li><span><Icon name="clock" /> {S.hoursText}</span></li>
+            </ul>
+          </details>
+          <details open>
+            <summary>Leistungen</summary>
+            <ul>
+              {leistungen.map((l) => <li><a href={`/leistungen/${l.id}/`}>{l.data.title}</a></li>)}
+              <li><a href="/hausverwaltung-wechseln/">Hausverwaltung wechseln</a></li>
+            </ul>
+          </details>
+          <details open>
+            <summary>Service</summary>
+            <ul>
+              <li><a href="/service/">Formulare & Notrufliste</a></li>
+              <li><a href="/faq/">Fragen & Antworten</a></li>
+              <li><a href="/ratgeber/">Ratgeber</a></li>
+              <li><a href="/kontakt/">Kontakt</a></li>
+            </ul>
+          </details>
+          <details open>
+            <summary>Unternehmen</summary>
+            <ul>
+              <li><a href="/ueber-uns/">Über uns</a></li>
+              <li><a href="/karriere/">Karriere</a></li>
+              {orte.map((o) => <li><a href={`/hausverwaltung-wien/${o.id}/`}>Hausverwaltung {o.data.name}</a></li>)}
+            </ul>
+          </details>
+        </div>
+        <p class="ftr__member">Mitglied der {S.chamber} · {S.fn} · UID {S.uid}</p>
+        <div class="ftr__bot">
+          <span>© {new Date().getFullYear()} {S.name}</span>
+          <nav aria-label="Rechtliches">
+            <a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><button type="button" data-cookie-open>Cookie-Einstellungen</button>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <div class="sbar" data-sbar>
+      <a href={`tel:${S.phoneHref}`} data-track="phone_click" data-track-label="sticky"><Icon name="phone" />Anrufen</a>
+      <a href={`mailto:${S.email}`} data-track="email_click" data-track-label="sticky"><Icon name="mail" />E-Mail</a>
+      <button class="main" type="button" data-modal-open data-track="cta_click" data-track-label="sticky: Angebot">Angebot anfragen <Icon name="arrow" /></button>
+    </div>
+
+    <Modal />
+
+    <div class="cookie" data-cookie role="dialog" aria-label="Cookie-Einstellungen">
+      <p><b style="color:var(--ink)">Cookies & Messung.</b> Wir möchten anonym messen, wie diese Website genutzt wird. Das geschieht nur mit Ihrer Zustimmung. <a href="/datenschutz/" style="color:var(--primary)">Mehr erfahren</a></p>
+      <div class="btns">
+        <button class="btn btn--outline" type="button" data-cookie-set="no">Nur notwendige</button>
+        <button class="btn btn--dark" type="button" data-cookie-set="yes">Alle akzeptieren</button>
+      </div>
+    </div>
+
+    <div class="tlog" data-tlog hidden>
+      <ul class="tlog__list" data-tlog-list></ul>
+      <button class="tlog__pill" type="button" data-tlog-toggle aria-label="Tracking-Log (Demo) ein-/ausklappen">Tracking-Log <i data-tlog-count>0</i></button>
+    </div>
+
+    <script>import '../scripts/main.js';</script>
+  </body>
+</html>

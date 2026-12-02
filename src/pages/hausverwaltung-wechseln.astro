@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import SideCard from '../components/SideCard.astro';
+import H from '../data/home.json';
+import { FAQ } from '../lib/site';
+import * as sc from '../lib/schema';
+const path = '/hausverwaltung-wechseln/';
+const crumbs = [{ name: 'Hausverwaltung wechseln', url: path }];
+const title = 'Hausverwaltung wechseln in Wien | Ablauf & Fristen | IVT';
+const description = 'Hausverwaltung wechseln in Wien: Mehrheitsbeschluss, 3 Monate Frist zum Ende der Abrechnungsperiode, Übergabe durch die IVT. Jetzt kostenlos beraten lassen.';
+const answer = 'Eine Wohnungseigentümergemeinschaft wechselt die Hausverwaltung per Mehrheitsbeschluss. Unbefristete Verträge können mit drei Monaten Frist zum Ende der Abrechnungsperiode gekündigt werden (§ 21 WEG 2002) – bei Abrechnung nach Kalenderjahr bis 30. September. Die IVT bereitet den Beschluss vor und übernimmt die gesamte Übergabe.';
+const faq = FAQ.find((g) => g.title === 'Verwalterwechsel')!.items;
+const signs = [
+  { icon: 'clock', t: 'Anfragen bleiben liegen', s: 'Sie warten Tage oder Wochen auf eine Antwort.' },
+  { icon: 'eye', t: 'Niemand ist vor Ort', s: 'Schäden werden erst bemerkt, wenn sie teuer sind.' },
+  { icon: 'file', t: 'Abrechnungen sind unklar', s: 'Sie können Kosten nicht nachvollziehen.' },
+  { icon: 'wrench', t: 'Sanierungen ziehen sich', s: 'Es fehlen Kostenvoranschläge und Entscheidungsgrundlagen.' },
+];
+const schema = [sc.howTo(Astro.site!, path, 'Hausverwaltung wechseln in Wien', answer, H.steps.items), sc.faqPage(Astro.site!, path, faq), sc.service(Astro.site!, path, 'Begleitung beim Verwalterwechsel', answer, 'Verwalterwechsel')];
+---
+<Base title={title} description={description} crumbs={crumbs} schema={schema}>
+  <PageHero crumbs={crumbs} eyebrow="Verwalterwechsel" h1="Hausverwaltung wechseln – {ohne Lücke}, ohne Papierkrieg" bullets={['Wir kennen die Fristen', 'Wir bereiten den Beschluss vor', 'Wir übernehmen die Übergabe']}>
+    <div class="answer"><b class="k">Kurz gesagt</b><p>{answer}</p></div>
+    <div class="btns">
+      <button class="btn btn--primary btn--lg" type="button" data-modal-open data-topic="Verwalterwechsel" data-track="cta_click" data-track-label="wechsel: Wechsel besprechen">Wechsel kostenlos besprechen <Icon name="arrow" class="icon--arrow" /></button>
+      <a class="btn btn--outline btn--lg" href="/#fristen-check">Zum Fristen-Check</a>
+    </div>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Kommt Ihnen das bekannt vor?</p><h2>Vier Zeichen, dass ein Wechsel ansteht</h2></div>
+      <div class="grid grid--4">{signs.map((s) => <div class="card rv"><span class="ic-box"><Icon name={s.icon} /></span><h3>{s.t}</h3><p>{s.s}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Ablauf</p><h2>{H.steps.h2}</h2><p>{H.steps.lead}</p></div>
+      <ol class="steps">{H.steps.items.map((s) => <li class="step rv"><h3>{s.title}</h3><p>{s.text}</p><span class="step__meta">{s.meta}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="prose">
+        <p class="eyebrow">Fristen</p>
+        <h2>Wann kann gekündigt werden?</h2>
+        <table>
+          <thead><tr><th>Situation</th><th>Was gilt</th></tr></thead>
+          <tbody>
+            <tr><td>WEG, unbefristeter Vertrag</td><td>Drei Monate Frist zum Ende der Abrechnungsperiode</td></tr>
+            <tr><td>WEG, Vertrag auf mehr als drei Jahre befristet</td><td>Nach drei Jahren mit derselben Frist kündbar</td></tr>
+            <tr><td>WEG, wichtiger Grund</td><td>Auflösung jederzeit möglich</td></tr>
+            <tr><td>Zinshaus</td><td>Es gilt der Verwaltungsvertrag – wir prüfen ihn kostenlos</td></tr>
+          </tbody>
+        </table>
+        <p><em>Rechtsgrundlage: § 21 Wohnungseigentumsgesetz 2002 (ris.bka.gv.at). Überblick, keine Rechtsberatung im Einzelfall.</em></p>
+        <h2>Was die IVT für Sie übernimmt</h2>
+        <ul>
+          <li>Übernahme und Sichtung aller Verwaltungsunterlagen</li>
+          <li>Information an Behörden, Finanzamt, Mieter, Versorger und Fachfirmen</li>
+          <li>Klärung der Zuständigkeiten zwischen Eigentümern und Verwaltung</li>
+          <li>Übernahme der Betriebsunterlagen wie Bescheide, Pläne und Wartungsvorschriften</li>
+        </ul>
+        <p>Ausführlich im Ratgeber: <a href="/ratgeber/hausverwaltung-wechseln-wien/">Hausverwaltung wechseln – Ablauf, Fristen, Checkliste</a></p>
+      </div>
+      <div class="split__side"><SideCard topic="Verwalterwechsel" title="Wechsel kostenlos besprechen" pos="wechsel" /></div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt"><div class="wrap">
+    <div class="head"><p class="eyebrow">Häufige Fragen</p><h2>Fragen zum Verwalterwechsel</h2></div>
+    <Faq items={faq} />
+  </div></section>
+  <Cta h2="Wechsel geplant? Reden wir darüber." topic="Verwalterwechsel" pos="wechsel" />
+</Base>

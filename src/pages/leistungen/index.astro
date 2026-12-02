@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import * as sc from '../../lib/schema';
+const items = (await getCollection('leistungen')).sort((a, b) => a.data.order - b.data.order);
+const crumbs = [{ name: 'Leistungen', url: '/leistungen/' }];
+const title = 'Leistungen der Hausverwaltung | Zinshaus & WEG | IVT Wien';
+const description = 'Alle Leistungen der IVT Hausverwaltung in Wien: Zinshausverwaltung, WEG-Verwaltung, technische und allgemeine Verwaltung – im Honorar enthalten.';
+const rows = [
+  ['Regelmäßige Kontrollen vor Ort', true, true],
+  ['Wartungs- und Serviceverträge', true, true],
+  ['Prüfung aller Eingangsrechnungen', true, true],
+  ['Versicherung und Schadensabwicklung', true, true],
+  ['Vertretung gegenüber Behörden', true, true],
+  ['Jährliche Instandhaltungsvorausschau gemäß WEG', false, true],
+  ['Eigentümerversammlung (eine alle zwei Jahre)', false, true],
+];
+const schema = [{ '@type': 'ItemList', name: 'Leistungen', itemListElement: items.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/leistungen/${l.id}/`, Astro.site).href, name: l.data.title })) }];
+---
+<Base title={title} description={description} crumbs={crumbs} schema={schema} pageType="CollectionPage">
+  <PageHero crumbs={crumbs} eyebrow="Leistungen" h1="Alles, was Ihr Haus braucht – {in einem Honorar}"
+    lead="Die IVT übernimmt die technische und die allgemeine Verwaltung Ihrer Liegenschaft. Kleine Strukturen sorgen dafür, dass Anliegen schnell und flexibel gelöst werden."
+    bullets={['Technische Verwaltung inklusive', 'Allgemeine Verwaltung inklusive', 'Klare Liste der Extras']} />
+  <section class="sec">
+    <div class="wrap">
+      <div class="grid grid--2">
+        {items.map((l) => (
+          <a class="card tile rv" href={`/leistungen/${l.id}/`}>
+            <span class="ic-box"><Icon name={l.data.icon} /></span><Icon name="arrow" class="tile__go" />
+            <span class="badge">{l.data.eyebrow}</span>
+            <h3>{l.data.title}</h3><p>{l.data.short}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Vergleich</p><h2>Was ist wo enthalten?</h2><p>Die wichtigsten Leistungen für Zinshaus und Wohnungseigentum im Überblick.</p></div>
+      <div class="prose" style="max-width:900px">
+        <table>
+          <thead><tr><th>Leistung</th><th>Zinshaus</th><th>Wohnungseigentum</th></tr></thead>
+          <tbody>{rows.map((r) => <tr><td>{r[0]}</td><td>{r[1] ? '✓ enthalten' : '–'}</td><td>{r[2] ? '✓ enthalten' : '–'}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div class="note" style="max-width:900px"><Icon name="alert" /><div><b>Nicht im Honorar enthalten:</b> zusätzliche Eigentümerversammlungen (nach Zeitaufwand) und die Erstellung einer Brandschutzordnung durch einen Fachexperten.</div></div>
+    </div>
+  </section>
+  <Cta pos="leistungen" />
+</Base>

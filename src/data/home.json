@@ -1,0 +1,115 @@
+{
+  "seo": {
+    "title": "Hausverwaltung Wien für Zinshaus & WEG | IVT seit 1980",
+    "description": "IVT Hausverwaltung Wien: Zinshaus- und WEG-Verwaltung mit Juristen, Technikern und Buchhaltern im Haus. Familiengeführt seit 1980. Jetzt Angebot anfragen."
+  },
+  "hero": {
+    "eyebrow": "Hausverwaltung Wien · Zinshaus & Wohnungseigentum",
+    "h1": "Ihr Haus in {guten Händen} – {persönlich} verwaltet.",
+    "lead": "Die IVT verwaltet Zinshäuser und Wohnungseigentumsanlagen in Wien: mit Juristen, Technikern und Buchhaltern im eigenen Haus, regelmäßigen Kontrollen vor Ort und einer Familie, die seit 1980 dafür einsteht.",
+    "cta": "Kostenloses Angebot anfragen",
+    "cta2": "Verwalterwechsel in 4 Schritten",
+    "cta2Href": "/hausverwaltung-wechseln/",
+    "bullets": ["Antwort innerhalb eines Werktags", "Recht, Technik und Buchhaltung im Haus", "Seit 1980 in Wien-Döbling"],
+    "imageAlt": "Blick über die Dächer von Wien",
+    "imageCaption": "Wien – hier verwaltet die IVT seit 1980 Liegenschaften",
+    "cardTop": { "title": "Regelmäßig vor Ort", "text": "Kontrollen direkt an Ihrer Liegenschaft" },
+    "cardBottom": { "initials": "WR", "title": "Werner Rudolf, Geschäftsführer", "text": "Familiengeführt in zweiter Generation" }
+  },
+  "trust": [
+    { "icon": "home", "title": "Familiengeführt seit 1980", "text": "Gegründet von Monika und Werner Rudolf" },
+    { "icon": "scale", "title": "Drei Fachbereiche im Haus", "text": "Recht, Technik und Buchhaltung" },
+    { "icon": "eye", "title": "Präsenz vor Ort", "text": "Regelmäßige Kontrollen am Objekt" },
+    { "icon": "shield", "title": "Konzessionierter Verwalter", "text": "Mitglied der Fachgruppe Wien der Immobilientreuhänder" }
+  ],
+  "audiences": {
+    "eyebrow": "Wie können wir helfen?",
+    "h2": "Was beschäftigt Sie gerade?",
+    "lead": "Wählen Sie Ihre Situation – wir stimmen das Gespräch darauf ab.",
+    "items": [
+      { "icon": "building", "title": "Ich besitze ein Zinshaus", "text": "Verwaltung, Erhaltung und Abrechnung für Ihr Miethaus.", "who": "Zinshaus-Eigentümer", "topic": "Neue Hausverwaltung beauftragen", "href": "/leistungen/zinshausverwaltung/" },
+      { "icon": "users", "title": "Wir sind eine Eigentümergemeinschaft", "text": "WEG-Verwaltung mit klaren Unterlagen für jede Entscheidung.", "who": "Wohnungseigentümer / WEG", "topic": "Neue Hausverwaltung beauftragen", "href": "/leistungen/weg-verwaltung/" },
+      { "icon": "repeat", "title": "Wir wollen die Verwaltung wechseln", "text": "Fristen, Beschluss und Übergabe – wir begleiten jeden Schritt.", "who": "", "topic": "Verwalterwechsel", "href": "/hausverwaltung-wechseln/" },
+      { "icon": "wrench", "title": "Am Haus steht eine Sanierung an", "text": "Kostenvoranschläge, Entscheidungsgrundlagen, Kontrolle der Arbeiten.", "who": "", "topic": "Sanierung oder Erhaltungsarbeiten", "href": "/leistungen/technische-verwaltung/" },
+      { "icon": "file", "title": "Ich will Klarheit bei Abrechnung und Kosten", "text": "Geprüfte Rechnungen, saubere Akten, nachvollziehbare Grundlagen.", "who": "", "topic": "Abrechnung und laufende Kosten", "href": "/leistungen/allgemeine-verwaltung/" },
+      { "icon": "message", "title": "Ich möchte mich erst beraten lassen", "text": "Ein Gespräch, ehrliche Einschätzung, keine Verpflichtung.", "who": "", "topic": "Allgemeine Beratung", "href": "" }
+    ]
+  },
+  "compare": {
+    "eyebrow": "Zinshaus oder Wohnungseigentum?",
+    "h2": "Zwei Eigentumsformen, ein Anspruch",
+    "lead": "Ein Miethaus wird anders verwaltet als eine Eigentümergemeinschaft. Die IVT kennt beide Welten – und sagt Ihnen ehrlich, was Ihr Haus braucht.",
+    "cards": [
+      {
+        "badge": "Für Eigentümer von Miethäusern",
+        "icon": "building",
+        "title": "Zinshausverwaltung",
+        "price": "Honorar nach Objekt",
+        "priceNote": "verbindlich im persönlichen Angebot",
+        "points": ["Ideal für Allein- und Miteigentümer eines Miethauses", "Technische und allgemeine Verwaltung im Honorar enthalten", "Laufende Kontrolle des Gebäudezustands vor Ort", "Vertretung gegenüber Behörden, Versicherungen und Fachfirmen"],
+        "href": "/leistungen/zinshausverwaltung/",
+        "button": "Alles zur Zinshausverwaltung",
+        "who": "Zinshaus-Eigentümer"
+      },
+      {
+        "badge": "Für Eigentümergemeinschaften",
+        "icon": "users",
+        "title": "WEG-Verwaltung",
+        "price": "Honorar nach Objekt",
+        "priceNote": "verbindlich im persönlichen Angebot",
+        "points": ["Ideal für Wohnungseigentümer, Beiräte und Eigentümervertreter", "Jährliche Vorausschau über anstehende Erhaltungsarbeiten", "Eine Eigentümerversammlung alle zwei Jahre inklusive*", "Entscheidungsunterlagen mit Kostenvoranschlägen bei größeren Arbeiten"],
+        "href": "/leistungen/weg-verwaltung/",
+        "button": "Alles zur WEG-Verwaltung",
+        "who": "Wohnungseigentümer / WEG"
+      }
+    ],
+    "footnote": "* Weitere Versammlungen werden nach Zeitaufwand verrechnet."
+  },
+  "steps": {
+    "eyebrow": "So läuft's ab",
+    "h2": "In vier Schritten zur neuen Verwaltung",
+    "lead": "Kein Papierkrieg für Sie, keine Lücke in der Betreuung.",
+    "items": [
+      { "title": "Anfrage und Erstgespräch", "text": "Sie schildern Ihre Liegenschaft und was Sie sich von der Verwaltung erwarten.", "meta": "Kostenlos · Antwort innerhalb eines Werktags" },
+      { "title": "Besichtigung und Angebot", "text": "Wir sehen uns das Haus an und legen ein schriftliches Angebot mit klarem Leistungsumfang.", "meta": "Unverbindlich · Honorar transparent" },
+      { "title": "Beschluss und Beauftragung", "text": "Im Wohnungseigentum bereiten wir die Unterlagen für den Mehrheitsbeschluss vor.", "meta": "Wir kennen die Fristen" },
+      { "title": "Übernahme der Verwaltung", "text": "Wir übernehmen die Unterlagen und informieren Behörden, Finanzamt, Mieter, Versorger und Fachfirmen.", "meta": "Für Sie ändert sich nur die Ansprechperson" }
+    ]
+  },
+  "why": {
+    "eyebrow": "Warum IVT",
+    "h2": "Wird Ihr Haus verwaltet – oder nur abgelegt?",
+    "lead": "Eine Liegenschaft verliert an Wert, wenn niemand hinsieht. Vier Grundsätze aus unserem Leitbild sorgen dafür, dass das bei uns nicht passiert.",
+    "imageAlt": "Schlüsselübergabe",
+    "imageCaption": "Übernahme einer Liegenschaft in Wien",
+    "items": [
+      { "icon": "scale", "title": "Kompetenz aus drei Fächern", "text": "Recht, Technik und Buchhaltung ändern sich laufend. Deshalb arbeiten Juristen, Techniker und Buchhalter bei uns im selben Haus an Ihrer Liegenschaft." },
+      { "icon": "heart", "title": "Zeit für jedes Objekt", "text": "Wir halten das Verhältnis von Mitarbeitenden zu betreuten Liegenschaften bewusst großzügig. So bleibt Raum, Ihre Anliegen wie eigene zu behandeln." },
+      { "icon": "eye", "title": "Vor Ort statt nur am Schreibtisch", "text": "Kontrollen, Planung und Problemlösung gelingen am Objekt am besten. Deshalb sind wir regelmäßig dort – und informieren Sie laufend über offene Themen." },
+      { "icon": "lightbulb", "title": "Chancen früh erkennen", "text": "Wir beobachten neue Produkte und Lösungen und denken über den Einzelfall hinaus. Das vermeidet Probleme, bevor sie teuer werden." }
+    ],
+    "source": "Quelle: Leitbild der I.V.T. Immobilien-, Treuhand- und Verwaltungsges.m.b.H."
+  },
+  "about": {
+    "eyebrow": "Die Menschen dahinter",
+    "h2": "Ein Familienunternehmen aus Döbling",
+    "text": "1980 gründeten Monika und Werner Rudolf – beide erfahrene Immobilienkaufleute – die IVT. Seit 2001 führt Werner Rudolf das Unternehmen. Für die Gründerfamilie ist der volle Einsatz für die betreuten Liegenschaften Herzensangelegenheit, und diesen Anspruch gibt sie an jedes Teammitglied weiter.",
+    "facts": [
+      { "value": "1980", "label": "gegründet in Wien" },
+      { "value": "3", "label": "Fachbereiche im Haus" },
+      { "value": "1190", "label": "Kanzlei in Döbling" }
+    ],
+    "imageAlt": "Heller, sanierter Wohnraum",
+    "imageCaption": "Gut erhaltene Substanz ist das Ziel jeder Verwaltung"
+  },
+  "area": {
+    "eyebrow": "Einzugsgebiet",
+    "h2": "Hausverwaltung für ganz Wien",
+    "lead": "Unsere Kanzlei liegt in der Zehenthofgasse in Döbling. Von dort betreuen wir Liegenschaften in Wien – kurze Wege sind Teil unserer Arbeitsweise.",
+    "districts": ["1010 Innere Stadt", "1020 Leopoldstadt", "1030 Landstraße", "1040 Wieden", "1050 Margareten", "1060 Mariahilf", "1070 Neubau", "1080 Josefstadt", "1090 Alsergrund", "1100 Favoriten", "1110 Simmering", "1120 Meidling", "1130 Hietzing", "1140 Penzing", "1150 Rudolfsheim-Fünfhaus", "1160 Ottakring", "1170 Hernals", "1180 Währing", "1190 Döbling", "1200 Brigittenau", "1210 Floridsdorf", "1220 Donaustadt", "1230 Liesing"]
+  },
+  "cta": {
+    "h2": "Bereit für eine Verwaltung, die hinsieht?",
+    "text": "Schildern Sie uns Ihre Liegenschaft. Sie erhalten eine persönliche Antwort – kostenlos und unverbindlich."
+  }
+}

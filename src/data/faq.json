@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "title": "Kosten & Honorar",
+      "items": [
+        { "home": true, "q": "Was kostet eine Hausverwaltung in Wien?", "a": "Das Verwaltungshonorar hängt von Größe, Nutzfläche, Zahl der Einheiten und Zustand der Liegenschaft ab. Die IVT nennt deshalb keinen Pauschalpreis, sondern erstellt nach einem Erstgespräch ein individuelles Angebot mit klar abgegrenztem Leistungsumfang. Technische und allgemeine Verwaltung sind im Honorar enthalten." },
+        { "home": true, "q": "Welche Leistungen sind nicht im Honorar enthalten?", "a": "Im Wohnungseigentum ist eine Eigentümerversammlung alle zwei Jahre im Honorar enthalten; zusätzliche Versammlungen werden nach Zeitaufwand verrechnet. Die Erstellung einer Brandschutzordnung erfolgt durch einen Fachexperten und ist ebenfalls nicht Teil des Honorars." },
+        { "q": "Ist das Erstgespräch kostenlos?", "a": "Ja. Erstgespräch und Angebot sind kostenlos und unverbindlich. Sie entscheiden erst, wenn das schriftliche Angebot vor Ihnen liegt." }
+      ]
+    },
+    {
+      "title": "Verwalterwechsel",
+      "items": [
+        { "home": true, "q": "Wie wechselt eine Eigentümergemeinschaft die Hausverwaltung?", "a": "Im Wohnungseigentum entscheidet die Eigentümergemeinschaft mit Mehrheit der Anteile, nicht der einzelne Eigentümer. Ein unbefristeter Verwaltungsvertrag kann mit drei Monaten Frist zum Ende der Abrechnungsperiode gekündigt werden (§ 21 WEG 2002). Die IVT bereitet die Unterlagen für die Beschlussfassung vor und übernimmt danach die Übergabe." },
+        { "home": true, "q": "Bis wann muss die Kündigung bei der alten Verwaltung sein?", "a": "Endet die Abrechnungsperiode mit dem Kalenderjahr, muss die Kündigung eines unbefristeten Vertrags spätestens am 30. September bei der bisherigen Verwaltung einlangen. Der Wechsel wirkt dann zum 31. Dezember. Mit dem Fristen-Check auf der Startseite berechnen Sie Ihren Termin." },
+        { "home": true, "q": "Was übernimmt die IVT beim Wechsel?", "a": "Die IVT übernimmt und sichtet die Verwaltungsunterlagen und informiert Behörden, Finanzamt, Mieter, Versorger und Fachfirmen über den Verwalterwechsel. Für Sie als Eigentümer ändert sich nur die Ansprechperson." },
+        { "q": "Wie läuft der Wechsel bei einem Zinshaus ab?", "a": "Bei Zinshäusern im Allein- oder schlichten Miteigentum gilt, was im Verwaltungsvertrag mit der bisherigen Verwaltung vereinbart ist. Die IVT sieht sich den Vertrag im Erstgespräch kostenlos an und nennt Ihnen den frühestmöglichen Übernahmetermin." }
+      ]
+    },
+    {
+      "title": "Betreuung & Erreichbarkeit",
+      "items": [
+        { "home": true, "q": "Wer betreut meine Liegenschaft?", "a": "Bei der IVT arbeiten Juristinnen und Juristen, Technikerinnen und Techniker sowie Buchhalterinnen und Buchhalter im selben Haus zusammen. Das Team ist regelmäßig vor Ort an der Liegenschaft, weil Kontrollen, Planung und Problemlösung dort am besten gelingen." },
+        { "home": true, "q": "Wie oft ist die Verwaltung vor Ort?", "a": "Regelmäßige Vor-Ort-Kontrollen und die laufende Kontrolle des Gebäudezustands sind fixer Bestandteil der technischen Verwaltung. Den genauen Rhythmus stimmt die IVT mit Ihnen auf Ihr Objekt ab." },
+        { "q": "Wann ist die Kanzlei erreichbar?", "a": "Die Kanzlei in der Zehenthofgasse 14, 1190 Wien, ist Montag bis Donnerstag von 8 bis 17 Uhr und Freitag von 8 bis 14 Uhr erreichbar – telefonisch unter +43 1 328 66 55 oder per E-Mail an office@ivt-hv.at." },
+        { "home": true, "q": "Was tun bei einem Notfall außerhalb der Öffnungszeiten?", "a": "Für Gebrechen außerhalb der Kanzleizeiten gibt es die Notrufliste mit Handwerkern, die rund um die Uhr erreichbar sind. Sie steht im Bereich Service zum Download bereit." }
+      ]
+    },
+    {
+      "title": "Leistungsumfang",
+      "items": [
+        { "q": "Verwalten Sie Zinshäuser und Wohnungseigentum?", "a": "Ja. Die IVT verwaltet Liegenschaften für Eigentümer von Miethäusern ebenso wie für Wohnungseigentümergemeinschaften – jeweils mit technischer und allgemeiner Verwaltung aus einer Hand." },
+        { "q": "Was gehört zur technischen Verwaltung?", "a": "Unter anderem: Pflege der Betriebsunterlagen, Wartungs- und Serviceverträge, regelmäßige Kontrollen vor Ort, Erhaltung und Instandhaltung, Kostenvoranschläge für größere Arbeiten, Rechnungsprüfung, Verfolgung von Gewährleistungsansprüchen und die Organisation behördlich vorgeschriebener Überprüfungen." },
+        { "q": "Erstellen Sie eine Instandhaltungsvorausschau?", "a": "Ja. Im Wohnungseigentum erstellt die IVT jährlich die Vorausschau über anstehende Erhaltungsarbeiten und bereitet bei größeren Vorhaben die Entscheidungsunterlagen samt Kostenvoranschlägen für die Eigentümer auf." }
+      ]
+    }
+  ]
+}

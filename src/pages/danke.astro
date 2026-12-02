@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { S } from '../lib/site';
+---
+<Base title="Danke für Ihre Nachricht | IVT Hausverwaltung" description="Ihre Nachricht ist bei der IVT Hausverwaltung eingelangt." noindex>
+  <section class="phero" style="border:0"><div class="wrap" style="max-width:760px;text-align:center;padding-block:40px">
+    <span class="ic-box" style="margin:0 auto 20px;width:64px;height:64px;background:var(--ok-50);color:var(--ok)"><Icon name="check" /></span>
+    <h1 style="margin-inline:auto">Danke – Ihre Nachricht ist bei uns.</h1>
+    <p class="phero__lead" style="margin-inline:auto">Wir melden uns persönlich {S.responseTime}. Dringend? Rufen Sie uns an: <a href={`tel:${S.phoneHref}`} style="color:var(--primary);font-weight:650">{S.phone}</a></p>
+    <div class="btns" style="justify-content:center;margin-top:24px"><a class="btn btn--dark" href="/">Zur Startseite</a><a class="btn btn--outline" href="/faq/">Fragen & Antworten</a></div>
+  </div></section>
+</Base>

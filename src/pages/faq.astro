@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { FAQ, allFaq } from '../lib/site';
+import * as sc from '../lib/schema';
+const crumbs = [{ name: 'Fragen & Antworten', url: '/faq/' }];
+---
+<Base title="Fragen & Antworten zur Hausverwaltung in Wien | IVT" description="Antworten der IVT Hausverwaltung: Kosten, Verwalterwechsel, Fristen, Leistungsumfang und Erreichbarkeit – kurz und konkret erklärt." crumbs={crumbs} schema={[sc.faqPage(Astro.site!, '/faq/', allFaq())]}>
+  <PageHero crumbs={crumbs} eyebrow="Fragen & Antworten" h1="Kurze Antworten auf {häufige Fragen}" lead="Zu Kosten, Verwalterwechsel, Betreuung und Leistungsumfang." />
+  <section class="sec"><div class="wrap">
+    <label class="sr" for="faq-q">Fragen durchsuchen</label>
+    <input class="faq-search" id="faq-q" type="search" placeholder="Fragen durchsuchen, z. B. „Kündigung“" data-faq-search />
+    <p data-faq-empty hidden>Keine passende Frage gefunden. <a href="/kontakt/" style="color:var(--primary);font-weight:650">Fragen Sie uns direkt.</a></p>
+    {FAQ.map((g) => <div class="faq-group"><h2 style="font-size:1.6rem">{g.title}</h2><Faq items={g.items} /></div>)}
+  </div></section>
+  <Cta h2="Ihre Frage war nicht dabei?" text="Rufen Sie an oder schildern Sie uns Ihr Anliegen – wir antworten persönlich." pos="faq" />
+</Base>

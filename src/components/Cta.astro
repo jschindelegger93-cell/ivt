@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import city from '../assets/city.jpg';
+import Icon from './Icon.astro';
+import { S } from '../lib/site';
+const {
+  h2 = 'Bereit für eine Verwaltung, die hinsieht?',
+  text = 'Schildern Sie uns Ihre Liegenschaft. Sie erhalten eine persönliche Antwort – kostenlos und unverbindlich.',
+  who = '', topic = '', pos = 'abschluss',
+} = Astro.props;
+---
+<section class="cta-band" aria-labelledby="cta-h">
+  <Image class="bg" src={city} alt="" widths={[640, 1024, 1600]} sizes="100vw" loading="lazy" />
+  <div class="wrap cta-band__in">
+    <div>
+      <p class="eyebrow" style="color:var(--marker)">Kostenlos & unverbindlich</p>
+      <h2 id="cta-h">{h2}</h2>
+      <p>{text}</p>
+      <div class="btns" style="margin-top:22px">
+        <button class="btn btn--primary btn--lg" type="button" data-modal-open data-who={who} data-topic={topic} data-track="cta_click" data-track-label={`${pos}: Angebot anfragen`}>
+          Kostenloses Angebot anfragen <Icon name="arrow" class="icon--arrow" />
+        </button>
+      </div>
+    </div>
+    <div class="cta-band__side">
+      <a class="cta-band__tel" href={`tel:${S.phoneHref}`} data-track="phone_click" data-track-label={pos}><Icon name="phone" /> {S.phone}</a>
+      <span style="color:rgba(255,255,255,.7);font-size:.9rem">{S.hoursText}</span>
+    </div>
+  </div>
+  <span class="cta-band__cap">Bild: Wien</span>
+</section>

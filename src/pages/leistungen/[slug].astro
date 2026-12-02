@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import SideCard from '../../components/SideCard.astro';
+import * as sc from '../../lib/schema';
+export async function getStaticPaths() {
+  const all = await getCollection('leistungen');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/leistungen/${entry.id}/`;
+const crumbs = [{ name: 'Leistungen', url: '/leistungen/' }, { name: d.title, url: path }];
+const related = all.filter((x: any) => d.related.includes(x.id));
+const schema = [sc.service(Astro.site!, path, `${d.title} in Wien`, d.answer, d.title, d.audience), ...(d.faq.length ? [sc.faqPage(Astro.site!, path, d.faq)] : [])];
+---
+<Base title={d.seo.title} description={d.seo.description} crumbs={crumbs} schema={schema} noindex={d.seo.noindex}>
+  <PageHero crumbs={crumbs} eyebrow={d.eyebrow} h1={d.h1} bullets={d.bullets}>
+    <div class="answer"><b class="k">Kurz gesagt</b><p>{d.answer}</p></div>
+    <div class="btns">
+      <button class="btn btn--primary btn--lg" type="button" data-modal-open data-who={d.who} data-track="cta_click" data-track-label={`${d.title}: Angebot anfragen`}>Kostenloses Angebot anfragen <Icon name="arrow" class="icon--arrow" /></button>
+    </div>
+  </PageHero>
+  <section class="sec">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Leistungsumfang</p>
+        <h2>Das ist im Honorar enthalten</h2>
+        <p style="color:var(--muted)">Für: {d.audience}</p>
+        <div class="grid" style="margin-top:28px">
+          {d.groups.map((g: any) => (<div class="card rv"><h3 style="margin-top:0">{g.title}</h3><ul class="checks" style="margin-top:8px">{g.items.map((i: string) => <li>{i}</li>)}</ul></div>))}
+        </div>
+        {d.notIncluded.length > 0 && (
+          <div class="note" style="margin-top:24px"><Icon name="alert" /><div><b>Ehrlich gesagt – das ist nicht enthalten:</b><ul style="margin-top:6px">{d.notIncluded.map((n: string) => <li>{n}</li>)}</ul></div></div>
+        )}
+        <div class="prose" style="margin-top:56px"><Content /></div>
+      </div>
+      <div class="split__side"><SideCard who={d.who} pos={d.title} /></div>
+    </div>
+  </section>
+  {d.faq.length > 0 && (
+    <section class="sec sec--alt"><div class="wrap">
+      <div class="head"><p class="eyebrow">Häufige Fragen</p><h2>Fragen zur {d.title}</h2></div>
+      <Faq items={d.faq} />
+    </div></section>
+  )}
+  {related.length > 0 && (
+    <section class="sec"><div class="wrap">
+      <div class="head"><p class="eyebrow">Passt dazu</p><h2>Weitere Leistungen</h2></div>
+      <div class="grid grid--2">{related.map((l: any) => (
+        <a class="card tile" href={`/leistungen/${l.id}/`}><span class="ic-box"><Icon name={l.data.icon} /></span><Icon name="arrow" class="tile__go" /><h3>{l.data.title}</h3><p>{l.data.short}</p></a>
+      ))}</div>
+    </div></section>
+  )}
+  <Cta who={d.who} pos={d.title} />
+</Base>

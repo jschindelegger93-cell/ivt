@@ -1,0 +1,11 @@
+---
+const { items = [] } = Astro.props;
+---
+<div class="faq">
+  {items.map((i: any) => (
+    <details data-track="faq_open" data-track-label={i.q}>
+      <summary>{i.q}</summary>
+      <div><p>{i.a}</p></div>
+    </details>
+  ))}
+</div>

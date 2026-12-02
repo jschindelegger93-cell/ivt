@@ -1,0 +1,21 @@
+---
+import { marker } from '../lib/site';
+const { crumbs = [], eyebrow = '', h1, lead = '', bullets = [] } = Astro.props;
+---
+<section class="phero">
+  <div class="wrap">
+    <nav aria-label="Brotkrumen">
+      <ol class="crumbs">
+        <li><a href="/">Startseite</a></li>
+        {crumbs.map((c: any, i: number) => (
+          <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.url}>{c.name}</a>}</li>
+        ))}
+      </ol>
+    </nav>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 set:html={marker(h1)} />
+    {lead && <p class="phero__lead">{lead}</p>}
+    {bullets.length > 0 && <ul class="checks checks--row" style="margin-top:22px">{bullets.map((b: string) => <li>{b}</li>)}</ul>}
+    <slot />
+  </div>
+</section>

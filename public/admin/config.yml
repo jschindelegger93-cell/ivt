@@ -1,0 +1,285 @@
+# Sveltia CMS – Bearbeitungsoberfläche unter /admin
+# Anmeldung mit GitHub-Konto (oder persönlichem Zugriffstoken). Jede Änderung löst einen Netlify-Build aus.
+backend:
+  name: github
+  repo: jschindelegger93-cell/ivt
+  branch: main
+locale: de
+site_url: https://ivt-hv.at
+media_folder: src/assets/uploads
+public_folder: ../../assets/uploads
+
+seo_fields: &seo
+  label: SEO
+  name: seo
+  widget: object
+  collapsed: true
+  fields:
+    - { label: SEO-Titel, name: title, widget: string, hint: "Max. 60 Zeichen. Muster: Keyword | Nutzen | IVT", pattern: ['^.{10,65}$', '10 bis 65 Zeichen'] }
+    - { label: Meta-Description, name: description, widget: text, hint: "Max. 155 Zeichen. Nutzen + Handlungsaufforderung.", pattern: ['^[\s\S]{50,165}$', '50 bis 165 Zeichen'] }
+    - { label: Nicht indexieren, name: noindex, widget: boolean, default: false, required: false }
+
+faq_fields: &faq
+  label: Fragen & Antworten
+  name: faq
+  widget: list
+  required: false
+  summary: '{{fields.q}}'
+  fields:
+    - { label: Frage, name: q, widget: string }
+    - { label: Antwort, name: a, widget: text, hint: "2–3 Sätze, mit konkreten Zahlen. Wird auch als FAQ-Schema ausgegeben." }
+
+collections:
+  - name: einstellungen
+    label: Einstellungen
+    files:
+      - name: settings
+        label: Firmendaten, Navigation, Hinweisleiste
+        file: src/data/settings.json
+        fields:
+          - { label: Firmenname (rechtlich), name: name, widget: string }
+          - { label: Markenname, name: brand, widget: string }
+          - { label: Kurzname, name: brandShort, widget: string }
+          - { label: Slogan, name: claim, widget: string }
+          - { label: Telefon (Anzeige), name: phone, widget: string }
+          - { label: Telefon (Link, ohne Leerzeichen), name: phoneHref, widget: string }
+          - { label: E-Mail, name: email, widget: string }
+          - { label: Straße, name: street, widget: string }
+          - { label: PLZ, name: zip, widget: string }
+          - { label: Ort, name: city, widget: string }
+          - { label: Bezirk, name: district, widget: string }
+          - { label: Land (ISO), name: country, widget: string }
+          - { label: Öffnungszeiten (Kurztext), name: hoursText, widget: string }
+          - label: Öffnungszeiten (für Google)
+            name: hours
+            widget: list
+            fields:
+              - { label: Wochentage (englisch), name: days, widget: select, multiple: true, options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }
+              - { label: Bezeichnung, name: label, widget: string }
+              - { label: Öffnet, name: opens, widget: string }
+              - { label: Schließt, name: closes, widget: string }
+          - { label: Gründungsjahr, name: founded, widget: string }
+          - { label: Gründer, name: founders, widget: list, field: { label: Name, name: name, widget: string } }
+          - label: Team
+            name: team
+            widget: list
+            summary: '{{fields.name}} – {{fields.role}}'
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Initialen, name: initials, widget: string }
+              - { label: Funktion, name: role, widget: string }
+              - { label: Zusatz, name: note, widget: string, required: false }
+          - { label: Firmenbuchnummer, name: fn, widget: string }
+          - { label: UID, name: uid, widget: string }
+          - { label: Aufsichtsbehörde, name: authority, widget: string }
+          - { label: Kammer / Mitgliedschaft, name: chamber, widget: string }
+          - { label: Berechtigungen, name: trades, widget: list, field: { label: Gewerbe, name: t, widget: string } }
+          - { label: Antwortzeit (Versprechen), name: responseTime, widget: string, hint: "z. B. innerhalb eines Werktags" }
+          - { label: Profile (Google-Unternehmensprofil, LinkedIn …), name: sameAs, widget: list, required: false, field: { label: URL, name: url, widget: string }, hint: "Wird als sameAs im Schema ausgegeben." }
+          - label: Geo-Koordinaten
+            name: geo
+            widget: object
+            fields:
+              - { label: Breitengrad, name: lat, widget: string, required: false }
+              - { label: Längengrad, name: lng, widget: string, required: false }
+          - label: Hinweisleiste
+            name: announcement
+            widget: object
+            fields:
+              - { label: Anzeigen, name: enabled, widget: boolean }
+              - { label: Text rechts, name: right, widget: string }
+              - { label: Link rechts, name: rightHref, widget: string }
+              - label: Botschaften
+                name: messages
+                widget: list
+                max: 3
+                fields:
+                  - { label: Text (Desktop), name: text, widget: string }
+                  - { label: Kurztext (Mobil), name: short, widget: string }
+                  - { label: Link, name: href, widget: string, hint: "z. B. /kontakt/ oder tel:+431…" }
+          - label: Navigation
+            name: nav
+            widget: list
+            max: 5
+            fields:
+              - { label: Bezeichnung, name: label, widget: string }
+              - { label: Link, name: href, widget: string }
+      - name: home
+        label: Startseite
+        file: src/data/home.json
+        fields:
+          - *seo
+          - label: Hero
+            name: hero
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Überschrift, name: h1, widget: string, hint: "Marker-Wörter in {geschweifte Klammern} setzen." }
+              - { label: Unterzeile, name: lead, widget: text }
+              - { label: Haupt-Button, name: cta, widget: string }
+              - { label: Zweit-Button, name: cta2, widget: string }
+              - { label: Zweit-Button Link, name: cta2Href, widget: string }
+              - { label: Trust-Punkte, name: bullets, widget: list, max: 3, field: { label: Punkt, name: b, widget: string } }
+              - { label: Bild Alt-Text, name: imageAlt, widget: string }
+              - { label: Bildunterschrift, name: imageCaption, widget: string }
+              - { label: Karte oben, name: cardTop, widget: object, fields: [{ label: Titel, name: title, widget: string }, { label: Text, name: text, widget: string }] }
+              - { label: Karte unten, name: cardBottom, widget: object, fields: [{ label: Initialen, name: initials, widget: string }, { label: Titel, name: title, widget: string }, { label: Text, name: text, widget: string }] }
+          - label: Trust-Leiste
+            name: trust
+            widget: list
+            max: 4
+            fields: [{ label: Icon, name: icon, widget: string }, { label: Titel, name: title, widget: string }, { label: Text, name: text, widget: string }]
+          - label: Situationen
+            name: audiences
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Überschrift, name: h2, widget: string }
+              - { label: Einleitung, name: lead, widget: string }
+              - label: Kacheln
+                name: items
+                widget: list
+                fields: [{ label: Icon, name: icon, widget: string }, { label: Titel, name: title, widget: string }, { label: Text, name: text, widget: string }, { label: "Vorauswahl Rolle", name: who, widget: string, required: false }, { label: "Vorauswahl Anliegen", name: topic, widget: string, required: false }, { label: Link, name: href, widget: string, required: false }]
+          - label: Zinshaus / WEG
+            name: compare
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Überschrift, name: h2, widget: string }
+              - { label: Einleitung, name: lead, widget: text }
+              - label: Karten
+                name: cards
+                widget: list
+                max: 2
+                fields: [{ label: Badge, name: badge, widget: string }, { label: Icon, name: icon, widget: string }, { label: Titel, name: title, widget: string }, { label: Preiszeile, name: price, widget: string, hint: "Sobald ein ab-Preis feststeht, hier eintragen." }, { label: Preis-Hinweis, name: priceNote, widget: string }, { label: Vorteile, name: points, widget: list, field: { label: Punkt, name: p, widget: string } }, { label: Link, name: href, widget: string }, { label: Button, name: button, widget: string }, { label: Vorauswahl Rolle, name: who, widget: string }]
+              - { label: Fußnote, name: footnote, widget: string }
+          - label: Ablauf
+            name: steps
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Überschrift, name: h2, widget: string }
+              - { label: Einleitung, name: lead, widget: string }
+              - { label: Schritte, name: items, widget: list, max: 4, fields: [{ label: Titel, name: title, widget: string }, { label: Text, name: text, widget: text }, { label: Zeit-/Nutzenzeile, name: meta, widget: string }] }
+          - label: Warum IVT
+            name: why
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Überschrift, name: h2, widget: string }
+              - { label: Einleitung, name: lead, widget: text }
+              - { label: Bild Alt-Text, name: imageAlt, widget: string }
+              - { label: Bildunterschrift, name: imageCaption, widget: string }
+              - { label: Argumente, name: items, widget: list, fields: [{ label: Icon, name: icon, widget: string }, { label: Titel, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+              - { label: Quelle, name: source, widget: string }
+          - label: Über uns (Teaser)
+            name: about
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Überschrift, name: h2, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Fakten, name: facts, widget: list, max: 3, fields: [{ label: Wert, name: value, widget: string }, { label: Bezeichnung, name: label, widget: string }] }
+              - { label: Bild Alt-Text, name: imageAlt, widget: string }
+              - { label: Bildunterschrift, name: imageCaption, widget: string }
+          - label: Einzugsgebiet
+            name: area
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Überschrift, name: h2, widget: string }
+              - { label: Einleitung, name: lead, widget: text }
+              - { label: Bezirke, name: districts, widget: list, field: { label: Bezirk, name: d, widget: string } }
+          - label: Abschluss-CTA
+            name: cta
+            widget: object
+            fields: [{ label: Überschrift, name: h2, widget: string }, { label: Text, name: text, widget: string }]
+      - name: faq
+        label: Fragen & Antworten (global)
+        file: src/data/faq.json
+        fields:
+          - label: Themen
+            name: groups
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Thema, name: title, widget: string }
+              - label: Fragen
+                name: items
+                widget: list
+                summary: '{{fields.q}}'
+                fields:
+                  - { label: Frage, name: q, widget: string }
+                  - { label: Antwort, name: a, widget: text }
+                  - { label: Auf der Startseite zeigen, name: home, widget: boolean, default: false, required: false }
+
+  - name: leistungen
+    label: Leistungen
+    folder: src/content/leistungen
+    create: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Titel, name: title, widget: string }
+      - { label: Reihenfolge, name: order, widget: number, value_type: int }
+      - { label: Icon, name: icon, widget: select, options: [building, users, wrench, file, repeat, scale, shield, eye, home] }
+      - { label: Eyebrow, name: eyebrow, widget: string }
+      - { label: Überschrift (H1), name: h1, widget: string, hint: "Marker-Wörter in {geschweifte Klammern}." }
+      - { label: Zielgruppe, name: audience, widget: string }
+      - { label: Kurzbeschreibung, name: short, widget: text }
+      - { label: "Kurz gesagt (Antwort in 2–3 Sätzen)", name: answer, widget: text, hint: "Wer, was, wo, Preislogik. Wird von Google und KI-Suche zitiert." }
+      - { label: Trust-Punkte, name: bullets, widget: list, field: { label: Punkt, name: b, widget: string } }
+      - label: Leistungsgruppen
+        name: groups
+        widget: list
+        fields:
+          - { label: Titel, name: title, widget: string }
+          - { label: Punkte, name: items, widget: list, field: { label: Punkt, name: i, widget: string } }
+      - { label: Nicht im Honorar enthalten, name: notIncluded, widget: list, required: false, field: { label: Punkt, name: n, widget: string } }
+      - { label: Vorauswahl Rolle im Formular, name: who, widget: string, required: false }
+      - *faq
+      - { label: Verwandte Leistungen, name: related, widget: relation, collection: leistungen, search_fields: [title], value_field: '{{slug}}', display_fields: [title], multiple: true, required: false }
+      - *seo
+      - { label: Fließtext, name: body, widget: markdown }
+
+  - name: orte
+    label: Bezirksseiten (lokales SEO)
+    folder: src/content/orte
+    create: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Bezirksname, name: name, widget: string }
+      - { label: PLZ, name: plz, widget: string }
+      - { label: Bezirksnummer, name: bezirk, widget: number, value_type: int }
+      - { label: Überschrift (H1), name: h1, widget: string }
+      - { label: "Kurz gesagt (individuell!)", name: answer, widget: text, hint: "Pflicht: eigener Text je Bezirk, sonst Duplicate Content." }
+      - label: Lokale Fakten
+        name: local
+        widget: list
+        min: 2
+        fields: [{ label: Titel, name: title, widget: string }, { label: Text, name: text, widget: text }]
+      - { label: Bezirke in der Nähe, name: nearby, widget: relation, collection: orte, search_fields: [name], value_field: '{{slug}}', display_fields: [name], multiple: true, required: false }
+      - *faq
+      - *seo
+
+  - name: ratgeber
+    label: Ratgeber
+    folder: src/content/ratgeber
+    create: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Titel, name: title, widget: string }
+      - { label: Beschreibung, name: description, widget: text }
+      - { label: Kategorie, name: category, widget: string }
+      - { label: Datum, name: date, widget: datetime, format: 'YYYY-MM-DD', time_format: false }
+      - { label: Zuletzt aktualisiert, name: updated, widget: datetime, format: 'YYYY-MM-DD', time_format: false, required: false }
+      - { label: Lesezeit, name: readingTime, widget: string }
+      - { label: "Kurz gesagt", name: answer, widget: text }
+      - *faq
+      - *seo
+      - { label: Inhalt, name: body, widget: markdown }

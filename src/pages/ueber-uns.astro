@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Cta from '../components/Cta.astro';
+import H from '../data/home.json';
+import { S } from '../lib/site';
+import room from '../assets/sunny_room.jpg';
+const crumbs = [{ name: 'Über uns', url: '/ueber-uns/' }];
+const answer = `Die ${S.name} ist eine familiengeführte Hausverwaltung in Wien-Döbling. Sie wurde 1980 von Monika und Werner Rudolf gegründet und wird seit 2001 von Werner Rudolf geführt. Im Team arbeiten Juristen, Techniker und Buchhalter zusammen.`;
+---
+<Base title="Über uns | Familiengeführte Hausverwaltung seit 1980 | IVT" description="Die IVT Hausverwaltung in Wien-Döbling: 1980 von Monika und Werner Rudolf gegründet, heute mit Juristen, Technikern und Buchhaltern im Team." crumbs={crumbs} pageType="AboutPage">
+  <PageHero crumbs={crumbs} eyebrow="Über uns" h1="Seit 1980 für Wiener Häuser da – {als Familie}" bullets={['Gegründet 1980', 'Familiengeführt', 'Kanzlei in Döbling']}>
+    <div class="answer"><b class="k">Kurz gesagt</b><p>{answer}</p></div>
+  </PageHero>
+
+  <section class="sec" id="geschichte">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">Geschichte</p>
+        <h2>Von zwei Immobilienkaufleuten zum Team</h2>
+        <ol class="steps" style="grid-template-columns:1fr;gap:0;margin-top:28px">
+          <li class="step" style="padding:0 0 30px 68px"><h3>1980 – Gründung</h3><p>Monika und Werner Rudolf, beide erfahrene Immobilienkaufleute, gründen die IVT in Wien.</p></li>
+          <li class="step" style="padding:0 0 30px 68px"><h3>Bis 2001 – Aufbau</h3><p>Monika Rudolf leitet das Unternehmen. Die IVT wächst stetig und strukturiert.</p></li>
+          <li class="step" style="padding:0 0 0 68px"><h3>Seit 2001 – Werner Rudolf</h3><p>Werner Rudolf führt die IVT als Geschäftsführer. Mag. Michael Koller und Mag. Kerstin Rudolf verstärken die Leitung als Prokuristen.</p></li>
+        </ol>
+      </div>
+      <div>
+        <figure class="fig" style="margin-bottom:18px"><Image src={room} alt="Heller Wohnraum" widths={[640, 906]} sizes="(min-width: 960px) 520px, 92vw" /><figcaption><Icon name="pin" /> Gut erhaltene Substanz ist das Ziel jeder Verwaltung</figcaption></figure>
+        <div class="team">{S.team.map((t) => <div class="person"><span class="person__av">{t.initials}</span><div><b>{t.name}</b><span>{t.role}{t.note ? ` · ${t.note}` : ''}</span></div></div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt" id="leitbild">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Leitbild</p><h2>Optimale Betreuung – vier Grundsätze</h2><p>Für die Gründerfamilie Rudolf ist der volle Einsatz für die betreuten Liegenschaften Herzensangelegenheit. Diesen Anspruch geben wir an jedes Teammitglied weiter.</p></div>
+      <div class="grid grid--2">{H.why.items.map((w) => <div class="card rv"><span class="ic-box"><Icon name={w.icon} /></span><h3>{w.title}</h3><p>{w.text}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Zahlen & Fakten</p><h2>Das Unternehmen auf einen Blick</h2></div>
+      <div class="prose" style="max-width:900px"><table><tbody>
+        <tr><th scope="row">Firma</th><td>{S.name}</td></tr>
+        <tr><th scope="row">Gegründet</th><td>{S.founded}, von {S.founders.join(' und ')}</td></tr>
+        <tr><th scope="row">Sitz</th><td>{S.street}, {S.zip} {S.city} ({S.district})</td></tr>
+        <tr><th scope="row">Berechtigungen</th><td>{S.trades.join(', ')}</td></tr>
+        <tr><th scope="row">Mitgliedschaft</th><td>{S.chamber}</td></tr>
+        <tr><th scope="row">Firmenbuch / UID</th><td>{S.fn} · {S.uid}</td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+  <Cta pos="ueber-uns" />
+</Base>

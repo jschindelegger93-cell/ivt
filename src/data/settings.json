@@ -1,0 +1,51 @@
+{
+  "name": "I.V.T. Immobilien-, Treuhand- und Verwaltungsges.m.b.H.",
+  "brand": "IVT Hausverwaltung",
+  "brandShort": "I.V.T.",
+  "claim": "Ihre Immobilie in guten Händen",
+  "phone": "+43 1 328 66 55",
+  "phoneHref": "+4313286655",
+  "email": "office@ivt-hv.at",
+  "street": "Zehenthofgasse 14",
+  "zip": "1190",
+  "city": "Wien",
+  "district": "Döbling",
+  "country": "AT",
+  "hoursText": "Mo–Do 8–17 Uhr · Fr 8–14 Uhr",
+  "hours": [
+    { "days": ["Monday", "Tuesday", "Wednesday", "Thursday"], "label": "Montag bis Donnerstag", "opens": "08:00", "closes": "17:00" },
+    { "days": ["Friday"], "label": "Freitag", "opens": "08:00", "closes": "14:00" }
+  ],
+  "founded": "1980",
+  "founders": ["Monika Rudolf", "Werner Rudolf"],
+  "team": [
+    { "name": "Werner Rudolf", "initials": "WR", "role": "Gründer und Geschäftsführer", "note": "führt das Unternehmen seit 2001" },
+    { "name": "Mag. Michael Koller", "initials": "MK", "role": "Prokurist", "note": "Ansprechpartner für Bewerbungen" },
+    { "name": "Mag. Kerstin Rudolf", "initials": "KR", "role": "Prokuristin", "note": "" }
+  ],
+  "fn": "FN 127591 i",
+  "uid": "ATU59061703",
+  "authority": "Magistratisches Bezirksamt für den 19. Bezirk, Wien",
+  "chamber": "Fachgruppe Wien der Immobilien- und Vermögenstreuhänder (Wirtschaftskammer Wien)",
+  "trades": ["Immobilienverwalter", "Immobilienmakler", "Bauträger"],
+  "responseTime": "innerhalb eines Werktags",
+  "sameAs": [],
+  "geo": { "lat": "", "lng": "" },
+  "announcement": {
+    "enabled": true,
+    "right": "Bewohner? Formulare & Notrufliste",
+    "rightHref": "/service/",
+    "messages": [
+      { "text": "Hausverwaltung wechseln: Wir begleiten Sie von der Kündigung bis zur Übernahme", "short": "Hausverwaltung wechseln – wir begleiten Sie", "href": "/hausverwaltung-wechseln/" },
+      { "text": "Kostenloses Erstgespräch: +43 1 328 66 55", "short": "Erstgespräch: +43 1 328 66 55", "href": "tel:+4313286655" },
+      { "text": "Familiengeführt seit 1980 · Hausverwaltung in Wien-Döbling", "short": "Familiengeführt seit 1980", "href": "/ueber-uns/" }
+    ]
+  },
+  "nav": [
+    { "label": "Leistungen", "href": "/leistungen/" },
+    { "label": "Verwalterwechsel", "href": "/hausverwaltung-wechseln/" },
+    { "label": "Über uns", "href": "/ueber-uns/" },
+    { "label": "Ratgeber", "href": "/ratgeber/" },
+    { "label": "Kontakt", "href": "/kontakt/" }
+  ]
+}

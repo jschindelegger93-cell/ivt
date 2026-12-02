@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { S } from '../lib/site';
+const crumbs = [{ name: 'Kontakt', url: '/kontakt/' }];
+const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${S.street}, ${S.zip} ${S.city}`)}`;
+---
+<Base title="Kontakt | IVT Hausverwaltung, Zehenthofgasse 14, 1190 Wien" description="Kontakt zur IVT Hausverwaltung: Zehenthofgasse 14, 1190 Wien, Telefon +43 1 328 66 55, office@ivt-hv.at. Mo–Do 8–17 Uhr, Fr 8–14 Uhr." crumbs={crumbs} pageType="ContactPage">
+  <PageHero crumbs={crumbs} eyebrow="Kontakt" h1="Sprechen Sie mit uns – {persönlich}" lead={`Sie erreichen die Kanzlei telefonisch, per E-Mail oder über das Formular. Wir antworten ${S.responseTime}.`} />
+  <section class="sec"><div class="wrap split">
+    <div>
+      <h2>Nachricht senden</h2>
+      <form class="form" name="kontakt" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="bot-field" data-ajax style="margin-top:22px">
+        <input type="hidden" name="form-name" value="kontakt" />
+        <p class="hp"><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="field"><label for="k-typ">Ich bin</label>
+          <select id="k-typ" name="rolle"><option>Eigentümer eines Zinshauses</option><option>Wohnungseigentümer / WEG</option><option>Bewohner oder Mieter</option><option>Professionist / Lieferant</option><option>Sonstiges</option></select>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="k-name">Name *</label><input id="k-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="k-tel">Telefon</label><input id="k-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" /></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="k-mail">E-Mail *</label><input id="k-mail" name="email" type="email" inputmode="email" autocomplete="email" required /></div>
+          <div class="field"><label for="k-adr">Adresse der Liegenschaft</label><input id="k-adr" name="liegenschaft" placeholder="Straße, PLZ" /></div>
+        </div>
+        <div class="field"><label for="k-msg">Ihre Nachricht *</label><textarea id="k-msg" name="nachricht" required></textarea></div>
+        <label class="consent"><input type="checkbox" name="datenschutz" value="ja" required /><span>Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Details in der <a href="/datenschutz/">Datenschutzerklärung</a>. *</span></label>
+        <p class="form-msg" role="alert" aria-live="polite" data-msg></p>
+        <div class="btns"><button class="btn btn--primary btn--lg" type="submit" data-track="cta_click" data-track-label="kontakt: Absenden">Nachricht absenden <Icon name="arrow" class="icon--arrow" /></button>
+        <span style="font-size:.8rem;color:var(--muted);display:inline-flex;gap:6px;align-items:center"><Icon name="lock" /> SSL-verschlüsselt · DSGVO</span></div>
+      </form>
+    </div>
+    <aside class="split__side" style="display:grid;gap:18px">
+      <div class="card">
+        <h3 style="margin-top:0">Kanzlei</h3>
+        <ul class="contact-list" style="margin-top:8px">
+          <li><Icon name="pin" /><span>{S.name}<br />{S.street}<br />{S.zip} {S.city}</span></li>
+          <li><Icon name="phone" /><a href={`tel:${S.phoneHref}`} data-track="phone_click" data-track-label="kontakt">{S.phone}</a></li>
+          <li><Icon name="mail" /><a href={`mailto:${S.email}`} data-track="email_click" data-track-label="kontakt">{S.email}</a></li>
+          <li><Icon name="clock" /><span><b>Kanzleizeiten</b><br />{S.hours.map((h) => <>{h.label}: {h.opens}–{h.closes} Uhr<br /></>)}</span></li>
+        </ul>
+      </div>
+      <a class="map-ph" href={maps} target="_blank" rel="noopener" data-track="outbound_click" data-track-label="google maps" style="text-decoration:none">
+        <span><Icon name="pin" class="go" /><b style="display:block;margin-top:8px">{S.street}, {S.zip} {S.city}</b><span style="font-size:.86rem">Route in Google Maps öffnen</span></span>
+      </a>
+    </aside>
+  </div></section>
+</Base>

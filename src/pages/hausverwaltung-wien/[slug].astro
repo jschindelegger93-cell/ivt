@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import SideCard from '../../components/SideCard.astro';
+import { S } from '../../lib/site';
+import * as sc from '../../lib/schema';
+export async function getStaticPaths() {
+  const all = await getCollection('orte');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const d = entry.data;
+const leistungen = (await getCollection('leistungen')).sort((a, b) => a.data.order - b.data.order);
+const path = `/hausverwaltung-wien/${entry.id}/`;
+const crumbs = [{ name: 'Hausverwaltung Wien', url: '/' }, { name: d.name, url: path }];
+const nearby = all.filter((x: any) => d.nearby.includes(x.id));
+const schema = [
+  sc.service(Astro.site!, path, `Hausverwaltung ${d.name}`, d.answer, 'Hausverwaltung', 'Eigentümer von Zinshäusern und Wohnungseigentümergemeinschaften', `Wien ${d.name} (${d.plz})`),
+  sc.faqPage(Astro.site!, path, d.faq),
+];
+---
+<Base title={d.seo.title} description={d.seo.description} crumbs={crumbs} schema={schema}>
+  <PageHero crumbs={crumbs} eyebrow={`${d.plz} Wien · ${d.bezirk}. Bezirk`} h1={d.h1} bullets={['Zinshaus und Wohnungseigentum', 'Kontrollen vor Ort', `Kanzlei in ${S.zip} ${S.district}`]}>
+    <div class="answer"><b class="k">Kurz gesagt</b><p>{d.answer}</p></div>
+    <div class="btns"><button class="btn btn--primary btn--lg" type="button" data-modal-open data-track="cta_click" data-track-label={`ort ${d.name}: Angebot anfragen`}>Kostenloses Angebot anfragen <Icon name="arrow" class="icon--arrow" /></button></div>
+  </PageHero>
+  <section class="sec">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Vor Ort in {d.name}</p>
+        <h2>Was Liegenschaften in {d.name} ausmacht</h2>
+        <div class="why__list" style="margin-top:28px">
+          {d.local.map((l: any) => <div class="why__item rv"><span class="ic-box"><Icon name="pin" /></span><div><h3>{l.title}</h3><p>{l.text}</p></div></div>)}
+        </div>
+        <h2 style="margin-top:56px">Unsere Leistungen in {d.name}</h2>
+        <div class="grid grid--2" style="margin-top:20px">
+          {leistungen.map((l) => <a class="card tile" href={`/leistungen/${l.id}/`}><span class="ic-box"><Icon name={l.data.icon} /></span><Icon name="arrow" class="tile__go" /><h3>{l.data.title}</h3><p>{l.data.short}</p></a>)}
+        </div>
+      </div>
+      <div class="split__side"><SideCard title={`Angebot für Ihr Haus in ${d.name}`} pos={`ort ${d.name}`} /></div>
+    </div>
+  </section>
+  <section class="sec sec--alt"><div class="wrap">
+    <div class="head"><p class="eyebrow">Häufige Fragen</p><h2>Hausverwaltung in {d.name}: Ihre Fragen</h2></div>
+    <Faq items={d.faq} />
+    {nearby.length > 0 && (<><h3 style="margin-top:44px">Bezirke in der Nähe</h3><ul class="dist" style="margin-top:12px">{nearby.map((n: any) => <li><a href={`/hausverwaltung-wien/${n.id}/`}>{n.data.plz} {n.data.name} <Icon name="arrow" /></a></li>)}</ul></>)}
+  </div></section>
+  <Cta pos={`ort ${d.name}`} />
+</Base>

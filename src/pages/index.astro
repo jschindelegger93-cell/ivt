@@ -1,0 +1,190 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import H from '../data/home.json';
+import { S, marker, homeFaq } from '../lib/site';
+import * as sc from '../lib/schema';
+import city from '../assets/city.jpg';
+import keys from '../assets/keys.jpg';
+import room from '../assets/sunny_room.jpg';
+
+const orte = await getCollection('orte');
+const faq = homeFaq();
+const months = ['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const schema = [
+  sc.faqPage(Astro.site!, '/', faq),
+  sc.howTo(Astro.site!, '/', 'Hausverwaltung wechseln in vier Schritten', H.steps.lead, H.steps.items),
+];
+---
+<Base title={H.seo.title} description={H.seo.description} schema={schema}>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow">{H.hero.eyebrow}</p>
+        <h1 set:html={marker(H.hero.h1)} />
+        <p class="hero__lead">{H.hero.lead}</p>
+        <div class="btns">
+          <button class="btn btn--primary btn--lg" type="button" data-modal-open data-track="cta_click" data-track-label="hero: Kostenloses Angebot anfragen">{H.hero.cta} <Icon name="arrow" class="icon--arrow" /></button>
+          <a class="btn btn--outline btn--lg" href={H.hero.cta2Href} data-track="cta_click" data-track-label="hero: Verwalterwechsel">{H.hero.cta2}</a>
+        </div>
+        <ul class="checks checks--row">{H.hero.bullets.map((b) => <li>{b}</li>)}</ul>
+      </div>
+      <figure class="hero__media">
+        <Image src={city} alt={H.hero.imageAlt} widths={[400, 640, 819]} sizes="(min-width: 980px) 560px, 92vw" loading="eager" fetchpriority="high" />
+        <figcaption>{H.hero.imageCaption}</figcaption>
+        <div class="fcard fcard--top"><span class="fcard__ic"><Icon name="eye" /></span><div><b>{H.hero.cardTop.title}</b><span>{H.hero.cardTop.text}</span></div></div>
+        <div class="fcard fcard--bot"><span class="fcard__av">{H.hero.cardBottom.initials}</span><div><b>{H.hero.cardBottom.title}</b><span>{H.hero.cardBottom.text}</span></div></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Auf einen Blick">
+    <div class="wrap"><ul>{H.trust.map((t) => <li><span class="ic-box"><Icon name={t.icon} /></span><div><b>{t.title}</b>{t.text}</div></li>)}</ul></div>
+  </section>
+
+  <section class="sec" id="fristen-check">
+    <div class="wrap">
+      <div class="tool rv" data-fristen>
+        <div>
+          <p class="eyebrow">Gratis Fristen-Check</p>
+          <h2>Bis wann müssen Sie kündigen?</h2>
+          <p>Wer die Hausverwaltung wechseln will, darf die Kündigungsfrist nicht verpassen. Drei Angaben – und Sie kennen Ihren Stichtag. Kostenlos und ohne Anmeldung.</p>
+          <div class="tool__form">
+            <fieldset>
+              <legend>Um welche Liegenschaft geht es?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="f-art" value="weg" checked /><span>Wohnungseigentum (WEG)</span></label>
+                <label class="chip"><input type="radio" name="f-art" value="zinshaus" /><span>Zinshaus</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Wie läuft der Verwaltungsvertrag?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="f-vertrag" value="unbefristet" checked /><span>unbefristet</span></label>
+                <label class="chip"><input type="radio" name="f-vertrag" value="befristet" /><span>befristet</span></label>
+                <label class="chip"><input type="radio" name="f-vertrag" value="unklar" /><span>weiß ich nicht</span></label>
+              </div>
+            </fieldset>
+            <div>
+              <label class="lbl" for="f-monat">Die Abrechnungsperiode endet Ende …</label>
+              <select id="f-monat" name="f-monat">{months.map((m, i) => <option value={i} selected={i === 11}>{m}{i === 11 ? ' (Kalenderjahr)' : ''}</option>)}</select>
+            </div>
+          </div>
+        </div>
+        <div class="tool__res" data-fristen-out aria-live="polite">
+          <span class="badge">Wohnungseigentum · § 21 WEG 2002</span>
+          <p style="margin-top:12px">Unbefristete Verwaltungsverträge können mit drei Monaten Frist zum Ende der Abrechnungsperiode gekündigt werden. Endet sie am 31. Dezember, muss die Kündigung bis 30. September einlangen.</p>
+          <button class="btn btn--primary btn--block" type="button" data-modal-open data-topic="Verwalterwechsel">Wechsel kostenlos begleiten lassen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">{H.audiences.eyebrow}</p><h2>{H.audiences.h2}</h2><p>{H.audiences.lead}</p></div>
+      <div class="grid grid--3">
+        {H.audiences.items.map((a) => (
+          <a class="card tile rv" href={a.href || '/kontakt/'} data-modal-open data-who={a.who} data-topic={a.topic} data-track="cta_click" data-track-label={`situation: ${a.title}`}>
+            <span class="ic-box"><Icon name={a.icon} /></span>
+            <Icon name="arrow" class="tile__go" />
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">{H.compare.eyebrow}</p><h2>{H.compare.h2}</h2><p>{H.compare.lead}</p></div>
+      <div class="cmp">
+        {H.compare.cards.map((c, i) => (
+          <article class={`cmp__card rv ${i === 0 ? 'is-main' : ''}`}>
+            <span class="cmp__badge">{c.badge}</span>
+            <div class="cmp__title"><span class="ic-box"><Icon name={c.icon} /></span><h3>{c.title}</h3></div>
+            <p class="cmp__price">{c.price}<small>{c.priceNote}</small></p>
+            <ul class="checks">{c.points.map((p) => <li>{p}</li>)}</ul>
+            <div class="cmp__foot">
+              <a class={`btn ${i === 0 ? 'btn--dark' : 'btn--outline'}`} href={c.href} data-track="cta_click" data-track-label={`vergleich: ${c.button}`}>{c.button}</a>
+              <button class="tlink" type="button" data-modal-open data-who={c.who} data-track="cta_click" data-track-label={`vergleich: Angebot ${c.title}`}>Angebot anfragen <Icon name="arrow" /></button>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="fine">{H.compare.footnote} Technische und allgemeine Verwaltung sind im Honorar enthalten. <a href="/leistungen/" style="color:var(--primary);font-weight:600">Alle Leistungen ansehen</a></p>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="ablauf">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">{H.steps.eyebrow}</p><h2>{H.steps.h2}</h2><p>{H.steps.lead}</p></div>
+      <ol class="steps">
+        {H.steps.items.map((s) => <li class="step rv"><h3>{s.title}</h3><p>{s.text}</p><span class="step__meta">{s.meta}</span></li>)}
+      </ol>
+      <div class="btns" style="margin-top:44px">
+        <button class="btn btn--primary" type="button" data-modal-open data-topic="Verwalterwechsel" data-track="cta_click" data-track-label="ablauf: Erstgespräch vereinbaren">Erstgespräch vereinbaren <Icon name="arrow" class="icon--arrow" /></button>
+        <a class="btn btn--outline" href="/hausverwaltung-wechseln/">Verwalterwechsel im Detail</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap why">
+      <div class="why__media">
+        <figure class="fig rv"><Image src={keys} alt={H.why.imageAlt} widths={[438]} sizes="(min-width: 960px) 420px, 92vw" /><figcaption><Icon name="pin" /> {H.why.imageCaption}</figcaption></figure>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:34px"><p class="eyebrow">{H.why.eyebrow}</p><h2>{H.why.h2}</h2><p>{H.why.lead}</p></div>
+        <div class="why__list">
+          {H.why.items.map((w) => <div class="why__item rv"><span class="ic-box"><Icon name={w.icon} /></span><div><h3>{w.title}</h3><p>{w.text}</p></div></div>)}
+        </div>
+        <p class="src">{H.why.source}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">{H.about.eyebrow}</p>
+        <h2>{H.about.h2}</h2>
+        <p>{H.about.text}</p>
+        <div class="facts">{H.about.facts.map((f) => <div><b>{f.value}</b><span>{f.label}</span></div>)}</div>
+        <a class="tlink" href="/ueber-uns/">Mehr über die IVT <Icon name="arrow" /></a>
+      </div>
+      <div>
+        <figure class="fig rv" style="margin-bottom:18px"><Image src={room} alt={H.about.imageAlt} widths={[640, 906]} sizes="(min-width: 960px) 520px, 92vw" /><figcaption><Icon name="pin" /> {H.about.imageCaption}</figcaption></figure>
+        <div class="team">{S.team.map((t) => <div class="person"><span class="person__av">{t.initials}</span><div><b>{t.name}</b><span>{t.role}</span></div></div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">{H.area.eyebrow}</p><h2>{H.area.h2}</h2><p>{H.area.lead}</p></div>
+      <ul class="dist">
+        {H.area.districts.map((d) => {
+          const o = orte.find((x) => d.startsWith(x.data.plz));
+          return <li>{o ? <a href={`/hausverwaltung-wien/${o.id}/`}>{d} <Icon name="arrow" /></a> : <span>{d}</span>}</li>;
+        })}
+      </ul>
+      <p class="fine">Ihr Haus liegt im Wiener Umland? <button class="tlink" type="button" data-modal-open style="min-height:0;padding:0">Fragen Sie uns</button></p>
+    </div>
+  </section>
+
+  <section class="sec sec--alt" id="faq">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Häufige Fragen</p><h2>Was Eigentümer vor dem Wechsel wissen wollen</h2></div>
+      <Faq items={faq} />
+      <p style="margin-top:26px"><a class="tlink" href="/faq/">Alle Fragen & Antworten <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <Cta h2={H.cta.h2} text={H.cta.text} />
+</Base>

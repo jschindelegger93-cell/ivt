@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { S } from '../lib/site';
+---
+<Base title="Seite nicht gefunden | IVT Hausverwaltung" description="Diese Seite gibt es nicht (mehr)." noindex>
+  <section class="phero" style="border:0"><div class="wrap" style="max-width:760px;text-align:center;padding-block:40px">
+    <p class="eyebrow" style="justify-content:center">Fehler 404</p>
+    <h1 style="margin-inline:auto">Hier wohnt leider niemand.</h1>
+    <p class="phero__lead" style="margin-inline:auto">Die Seite wurde verschoben oder existiert nicht mehr. Wir helfen Ihnen gern weiter: <a href={`tel:${S.phoneHref}`} style="color:var(--primary);font-weight:650">{S.phone}</a></p>
+    <div class="btns" style="justify-content:center;margin-top:24px"><a class="btn btn--dark" href="/">Zur Startseite</a><button class="btn btn--primary" type="button" data-modal-open>Kostenloses Angebot</button><a class="btn btn--outline" href="/service/">Formulare & Notruf</a></div>
+  </div></section>
+</Base>
