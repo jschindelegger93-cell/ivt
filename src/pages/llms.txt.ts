@@ -26,6 +26,7 @@ ${L.map((l) => `- [${l.data.title}](${u(`/leistungen/${l.id}/`)}): ${l.data.shor
 ${O.map((o) => `- [Hausverwaltung ${o.data.name} (${o.data.plz})](${u(`/hausverwaltung-wien/${o.id}/`)})`).join('\n')}
 
 ## Ratgeber
+- [Indexzahlen: Verbraucherpreisindex aktuell und Wertsicherungsrechner](${u('/indexzahlen/')}): Monatswerte VPI 2025, 2020, 2015, 2010 von Statistik Austria.
 ${R.map((r) => `- [${r.data.title}](${u(`/ratgeber/${r.id}/`)}): ${r.data.description}`).join('\n')}
 
 ## Unternehmen

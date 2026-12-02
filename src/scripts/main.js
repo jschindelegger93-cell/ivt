@@ -285,3 +285,38 @@ if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.rv').forEach((el) => io.observe(el));
 } else $$('.rv').forEach((el) => el.classList.add('is-in'));
+
+/* ---------- Wertsicherungsrechner (VPI) ---------- */
+const vpi = $('[data-vpi]');
+if (vpi) {
+  const D = JSON.parse($('#vpi-data').textContent);
+  const MON = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  const lab = (k) => `${MON[Number(k.slice(5)) - 1]} ${k.slice(0, 4)}`;
+  const eur = (n) => n.toLocaleString('de-AT', { style: 'currency', currency: 'EUR' });
+  const [amount, base, from, to, out] = ['#v-amount', '#v-base', '#v-from', '#v-to', '[data-vpi-out]'].map((s) => $(s, vpi));
+  const fill = () => {
+    const keys = Object.keys(D.series[base.value]).sort();
+    const keep = [from.value, to.value];
+    [from, to].forEach((sel, i) => {
+      sel.innerHTML = keys.slice().reverse().map((k) => `<option value="${k}">${lab(k)} (${String(D.series[base.value][k]).replace('.', ',')})</option>`).join('');
+      const want = keep[i] && keys.includes(keep[i]) ? keep[i] : i === 0 ? keys[Math.max(0, keys.length - 13)] : keys.at(-1);
+      sel.value = want;
+    });
+  };
+  const calc = (interacted) => {
+    const a = Number(String(amount.value).replace(/\./g, '').replace(',', '.'));
+    const i0 = D.series[base.value][from.value], i1 = D.series[base.value][to.value];
+    if (!(a > 0) || !i0 || !i1) { out.innerHTML = '<p>Bitte einen Betrag größer als 0 eingeben.</p>'; return; }
+    const pct = (i1 / i0 - 1) * 100, neu = a * (i1 / i0);
+    out.innerHTML = `<span class="badge">VPI ${base.value} · ${lab(from.value)} → ${lab(to.value)}</span>
+      <p style="margin-top:12px">Aus ${eur(a)} werden rechnerisch</p>
+      <p class="tool__date">${eur(neu)}</p>
+      <p>Veränderung: <b>${pct >= 0 ? '+' : ''}${pct.toLocaleString('de-AT', { maximumFractionDigits: 2 })} %</b> (Index ${String(i0).replace('.', ',')} → ${String(i1).replace('.', ',')}), das sind ${eur(neu - a)}.</p>
+      <button class="btn btn--primary btn--block" type="button" data-modal-open data-topic="Abrechnung und laufende Kosten" data-track="cta_click" data-track-label="vpi-rechner: Beratung">Wertsicherung prüfen lassen</button>
+      <p class="tool__note">Rechnerische Indexveränderung laut Statistik Austria. Ob und wie stark eine Miete erhöht werden darf, hängt vom Vertrag und vom Mieten-Wertsicherungsgesetz ab.</p>`;
+    if (interacted) track('tool_use', { label: `vpi-rechner · VPI ${base.value}` });
+  };
+  base.addEventListener('change', () => { fill(); calc(true); });
+  [amount, from, to].forEach((el) => el.addEventListener('input', () => calc(true)));
+  fill(); calc(false);
+}

@@ -496,3 +496,11 @@ h1, h2, h3 { hyphens: manual; }
 .steps--v .step::after { left: 22px; right: auto; top: 46px; bottom: 0; width: 2px; height: auto; }
 .steps--v .step:last-child::after { display: none; }
 .hero h1 { font-size: clamp(1.9rem, 2.6vw + 1rem, 3.1rem); }
+.tool__in { width: 100%; min-height: 50px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff; padding: 10px 14px; font-size: 16px; }
+.tool .form__row > div { min-width: 0; }
+.prose table th[scope="row"] { font-weight: 600; white-space: nowrap; }
+.feat { background: var(--primary); color: #fff; --head: #fff; padding: clamp(24px, 3vw, 40px); display: grid; gap: 20px; align-items: center; margin-bottom: clamp(32px, 5vw, 56px); text-decoration: none; }
+.feat p { color: rgba(255,255,255,.82); margin: 0; }
+.feat .facts { margin: 0; } .feat .facts b { color: #fff; } .feat .facts span { color: rgba(255,255,255,.75); } .feat .facts div { border-color: var(--accent); }
+@media (min-width: 900px) { .feat { grid-template-columns: 1.1fr 1fr; } }
+.cat-h { font-size: 1.5rem; margin: clamp(36px, 5vw, 56px) 0 18px; }

@@ -13,6 +13,8 @@ import keys from '../assets/keys.jpg';
 import room from '../assets/sunny_room.jpg';
 
 const orte = await getCollection('orte');
+const featured = ['hausverwaltung-wechseln-wien', 'mindestruecklage-wohnungseigentum-2026', 'wertsicherung-mietvertrag-2026'];
+const posts = (await getCollection('ratgeber')).filter((p) => featured.includes(p.id));
 const faq = homeFaq();
 const months = ['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const schema = [
@@ -179,7 +181,18 @@ const schema = [
     </div>
   </section>
 
-  <section class="sec sec--alt" id="faq">
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Ratgeber</p><h2>Wissen für Eigentümer</h2><p>Fristen, Beträge und Indexzahlen – aktuell und verständlich.</p></div>
+      <div class="grid grid--4">
+        {posts.map((p) => <a class="card tile rv" href={`/ratgeber/${p.id}/`}><Icon name="arrow" class="tile__go" /><span class="badge">{p.data.category}</span><h3>{p.data.title}</h3></a>)}
+        <a class="card tile rv" href="/indexzahlen/"><Icon name="arrow" class="tile__go" /><span class="badge">Indexzahlen</span><h3>VPI aktuell und Wertsicherungsrechner</h3></a>
+      </div>
+      <p style="margin-top:26px"><a class="tlink" href="/ratgeber/">Alle Ratgeber-Beiträge <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
     <div class="wrap">
       <div class="head"><p class="eyebrow">Häufige Fragen</p><h2>Was Eigentümer vor dem Wechsel wissen wollen</h2></div>
       <Faq items={faq} />

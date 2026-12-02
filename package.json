@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "prebuild": "node scripts/update-vpi.mjs",
+    "update:vpi": "node scripts/update-vpi.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

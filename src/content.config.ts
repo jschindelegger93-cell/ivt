@@ -50,6 +50,7 @@ const ratgeber = defineCollection({
     updated: z.coerce.date().optional(),
     answer: z.string(),
     readingTime: z.string(),
+    sources: z.array(z.object({ name: z.string(), url: z.string().url().optional() })).default([]),
     faq,
     seo,
   }),

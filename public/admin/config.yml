@@ -281,6 +281,7 @@ collections:
       - { label: Zuletzt aktualisiert, name: updated, widget: datetime, format: 'YYYY-MM-DD', time_format: false, required: false }
       - { label: Lesezeit, name: readingTime, widget: string }
       - { label: "Kurz gesagt", name: answer, widget: text }
+      - { label: Quellen, name: sources, widget: list, required: false, fields: [{ label: Bezeichnung, name: name, widget: string }, { label: Link, name: url, widget: string, required: false }], hint: "Gesetze, Statistik Austria, WKO … Wird unter dem Artikel und im Schema (citation) ausgegeben." }
       - *faq
       - *seo
       - { label: Inhalt, name: body, widget: markdown }

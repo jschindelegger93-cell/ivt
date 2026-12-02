@@ -5,6 +5,11 @@ import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import Cta from '../../components/Cta.astro';
 import { fmtDate } from '../../lib/site';
+import V from '../../data/vpi.json';
+const MON = ['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const vl = `${MON[Number(V.latest.slice(5)) - 1]} ${V.latest.slice(0, 4)}`;
+const f1 = (n: number) => n.toLocaleString('de-AT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const order = ['Verwalterwechsel', 'Wohnungseigentum', 'Zinshaus', 'Mietrecht', 'Kosten', 'Indexzahlen', 'Grundlagen'];
 const posts = (await getCollection('ratgeber')).sort((a, b) => +b.data.date - +a.data.date);
 const crumbs = [{ name: 'Ratgeber', url: '/ratgeber/' }];
 const schema = [{ '@type': 'ItemList', name: 'Ratgeber', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/ratgeber/${p.id}/`, Astro.site).href, name: p.data.title })) }];
@@ -12,15 +17,24 @@ const schema = [{ '@type': 'ItemList', name: 'Ratgeber', itemListElement: posts.
 <Base title="Ratgeber für Eigentümer: Hausverwaltung verstehen | IVT Wien" description="Ratgeber der IVT Hausverwaltung: Verwalterwechsel, Fristen, Aufgaben der Hausverwaltung – verständlich erklärt für Eigentümer in Wien." crumbs={crumbs} schema={schema} pageType="CollectionPage">
   <PageHero crumbs={crumbs} eyebrow="Ratgeber" h1="Wissen für Eigentümer – {klar erklärt}" lead="Kurze Antworten auf die Fragen, die Zinshaus-Eigentümer und Eigentümergemeinschaften am häufigsten stellen." />
   <section class="sec"><div class="wrap">
-    <div class="grid grid--2">
-      {posts.map((p) => (
-        <a class="card tile rv" href={`/ratgeber/${p.id}/`}>
-          <Icon name="arrow" class="tile__go" /><span class="badge">{p.data.category}</span>
-          <h3>{p.data.title}</h3><p>{p.data.description}</p>
-          <span class="meta" style="margin-top:auto"><span><Icon name="calendar" /> {fmtDate(p.data.updated ?? p.data.date)}</span><span><Icon name="clock" /> {p.data.readingTime}</span></span>
-        </a>
-      ))}
-    </div>
+    <a class="feat rv" href="/indexzahlen/" data-track="cta_click" data-track-label="ratgeber: Indexzahlen">
+      <div><p class="eyebrow">Indexzahlen · {vl}</p><h2 style="margin-bottom:10px">VPI aktuell und Wertsicherungsrechner</h2><p>Alle Indexzahlen von Statistik Austria, laufend aktualisiert – mit Rechner für Miete, Honorar und Verträge.</p></div>
+      <div class="facts"><div><b>{f1((V.series as any)['2020'].months[V.latest])}</b><span>VPI 2020</span></div><div><b>{f1((V.series as any)['2025'].months[V.latest])}</b><span>VPI 2025</span></div><div><b>{f1((V.rates as any)[V.latest])} %</b><span>Inflation</span></div></div>
+    </a>
+    {order.filter((c) => posts.some((p) => p.data.category === c)).map((c) => (
+      <>
+        <h2 class="cat-h" id={c.toLowerCase()}>{c}</h2>
+        <div class="grid grid--3">
+          {posts.filter((p) => p.data.category === c).map((p) => (
+            <a class="card tile rv" href={`/ratgeber/${p.id}/`}>
+              <Icon name="arrow" class="tile__go" /><span class="badge">{p.data.category}</span>
+              <h3>{p.data.title}</h3><p>{p.data.description}</p>
+              <span class="meta" style="margin-top:auto"><span><Icon name="calendar" /> {fmtDate(p.data.updated ?? p.data.date)}</span><span><Icon name="clock" /> {p.data.readingTime}</span></span>
+            </a>
+          ))}
+        </div>
+      </>
+    ))}
   </div></section>
   <Cta pos="ratgeber" />
 </Base>

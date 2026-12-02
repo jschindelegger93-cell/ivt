@@ -54,4 +54,3 @@ Für Wohnungseigentumsanlagen regelt § 21 WEG 2002 drei Wege:
 - Sie wissen, wer Ihre Liegenschaft betreut und wie oft jemand vor Ort ist.
 - Fragen werden konkret beantwortet, nicht mit Floskeln.
 
-*Dieser Beitrag gibt einen Überblick und ersetzt keine Rechtsberatung im Einzelfall. Rechtsgrundlage: § 21 Wohnungseigentumsgesetz 2002, abrufbar im Rechtsinformationssystem des Bundes (ris.bka.gv.at).*

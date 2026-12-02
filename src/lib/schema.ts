@@ -127,7 +127,7 @@ export const service = (site: URL | string, path: string, name: string, descript
   offers: { '@type': 'Offer', availability: 'https://schema.org/InStock', priceSpecification: { '@type': 'PriceSpecification', description: 'Honorar nach individuellem Angebot' } },
 });
 
-export const article = (site: URL | string, path: string, a: { title: string; description: string; date: Date; updated?: Date }) => ({
+export const article = (site: URL | string, path: string, a: { title: string; description: string; date: Date; updated?: Date; category?: string; sources?: { name: string; url?: string }[] }) => ({
   '@type': 'Article',
   '@id': abs(site, path) + '#article',
   headline: a.title,
@@ -139,6 +139,10 @@ export const article = (site: URL | string, path: string, a: { title: string; de
   mainEntityOfPage: abs(site, path),
   author: { '@id': ORG_ID(site) },
   publisher: { '@id': ORG_ID(site) },
+  isAccessibleForFree: true,
+  ...(a.category ? { articleSection: a.category } : {}),
+  ...(a.sources?.length ? { citation: a.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, ...(s.url ? { url: s.url } : {}) })) } : {}),
+  speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.answer'] },
 });
 
 export const howTo = (site: URL | string, path: string, name: string, description: string, steps: { title: string; text: string }[]) => ({
@@ -147,4 +151,33 @@ export const howTo = (site: URL | string, path: string, name: string, descriptio
   name,
   description,
   step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+});
+
+export const dataset = (site: URL | string, path: string, d: { name: string; description: string; from: string; to: string; files: string[] }) => ({
+  '@type': 'Dataset',
+  '@id': abs(site, path) + '#dataset',
+  name: d.name,
+  description: d.description,
+  url: abs(site, path),
+  inLanguage: 'de-AT',
+  isAccessibleForFree: true,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@type': 'GovernmentOrganization', name: 'Statistik Austria', url: 'https://www.statistik.at' },
+  isBasedOn: 'https://data.statistik.gv.at',
+  temporalCoverage: `${d.from}/${d.to}`,
+  spatialCoverage: { '@type': 'Country', name: 'Österreich' },
+  variableMeasured: 'Verbraucherpreisindex (Indexpunkte)',
+  distribution: d.files.map((f) => ({ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: f })),
+});
+export const webApp = (site: URL | string, path: string, name: string, description: string) => ({
+  '@type': 'WebApplication',
+  '@id': abs(site, path) + '#rechner',
+  name,
+  description,
+  url: abs(site, path),
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'de-AT',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  provider: { '@id': ORG_ID(site) },
 });

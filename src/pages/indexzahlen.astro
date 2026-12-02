@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import SideCard from '../components/SideCard.astro';
+import V from '../data/vpi.json';
+import * as sc from '../lib/schema';
+
+const MON = ['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const label = (k: string) => `${MON[Number(k.slice(5)) - 1]} ${k.slice(0, 4)}`;
+const f1 = (n: number | undefined) => (n == null ? '–' : n.toLocaleString('de-AT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+const bases = ['2025', '2020', '2015', '2010'];
+const S: any = V.series;
+const latest = V.latest;
+const months = Object.keys(S['2020'].months).sort().reverse().slice(0, 14);
+const years = Object.keys(S['2020'].years).sort().reverse();
+const rate = (V.rates as any)[latest];
+const path = '/indexzahlen/';
+const crumbs = [{ name: 'Ratgeber', url: '/ratgeber/' }, { name: 'Indexzahlen (VPI)', url: path }];
+const title = `VPI aktuell ${label(latest)}: Indexzahlen & Rechner | IVT`;
+const description = `Verbraucherpreisindex aktuell: VPI 2020 bei ${f1(S['2020'].months[latest])} (${label(latest)}), Inflation ${f1(rate)} %. Alle Indexzahlen von Statistik Austria plus Wertsicherungsrechner.`.slice(0, 160);
+const answer = `Der Verbraucherpreisindex VPI 2020 steht im ${label(latest)} bei ${f1(S['2020'].months[latest])} Punkten, der VPI 2025 bei ${f1(S['2025'].months[latest])}. Die Inflationsrate gegenüber dem Vorjahresmonat beträgt ${f1(rate)} %. Die Werte stammen von Statistik Austria und werden hier laufend aktualisiert; der jeweils jüngste Monatswert ist vorläufig.`;
+const faq = [
+  { q: 'Wie hoch ist der VPI aktuell?', a: `Im ${label(latest)} liegt der VPI 2020 bei ${f1(S['2020'].months[latest])}, der VPI 2015 bei ${f1(S['2015'].months[latest])} und der VPI 2010 bei ${f1(S['2010'].months[latest])} Punkten (Quelle: Statistik Austria).` },
+  { q: 'Welcher VPI gilt für meinen Vertrag?', a: 'Es gilt die Indexreihe, die im Vertrag genannt ist, zum Beispiel „VPI 2015“ oder „VPI 2020“. Statistik Austria führt auch ältere Reihen weiter, damit bestehende Verträge nicht umgestellt werden müssen.' },
+  { q: 'Wie berechnet man eine Wertsicherung?', a: 'Neuer Betrag = alter Betrag × (Indexwert neu ÷ Indexwert alt). Beide Werte müssen aus derselben Indexreihe stammen. Viele Verträge sehen zusätzlich eine Schwelle vor, etwa 3 oder 5 Prozent, ab der erst angepasst wird.' },
+  { q: 'Darf jede Miete nach dem VPI erhöht werden?', a: 'Nein. Seit 1. Jänner 2026 begrenzt das Mieten-Wertsicherungsgesetz die Wertsicherung bei Wohnungsmieten im Voll- und Teilanwendungsbereich des Mietrechtsgesetzes. Der Rechner zeigt nur die rechnerische Indexveränderung, nicht die rechtlich zulässige Erhöhung.' },
+  { q: 'Seit wann gibt es den VPI 2025?', a: 'Seit Jänner 2026 veröffentlicht Statistik Austria den Verbraucherpreisindex mit der Basis 2025 = 100. Die Reihen VPI 2020, VPI 2015 und ältere werden parallel fortgeführt.' },
+];
+const calc = { latest, series: Object.fromEntries(bases.map((b) => [b, S[b].months])) };
+const schema = [
+  sc.dataset(Astro.site!, path, {
+    name: 'Verbraucherpreisindex Österreich (VPI 2025, VPI 2020, VPI 2015, VPI 2010) – Monatswerte',
+    description: 'Monatliche Indexstände und Jahresdurchschnitte des österreichischen Verbraucherpreisindex nach Basisjahren. Datenquelle: Statistik Austria, Open Data.',
+    from: '2011-01', to: latest,
+    files: bases.map((b) => `https://data.statistik.gv.at/data/${S[b].dataset}.csv`),
+  }),
+  sc.webApp(Astro.site!, path, 'Wertsicherungsrechner (VPI)', 'Berechnet die Veränderung eines Betrags zwischen zwei Monaten anhand des Verbraucherpreisindex.'),
+  sc.faqPage(Astro.site!, path, faq),
+  sc.article(Astro.site!, path, { title: `Verbraucherpreisindex aktuell – ${label(latest)}`, description, date: new Date('2026-12-02'), updated: new Date(V.fetched), category: 'Indexzahlen', sources: [{ name: 'Statistik Austria – Verbraucherpreisindex (VPI/HVPI)', url: 'https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/preise-und-preisindizes/verbraucherpreisindex-vpi/hvpi' }, { name: 'Statistik Austria – Open Data', url: 'https://data.statistik.gv.at' }] }),
+];
+---
+<Base title={title} description={description} crumbs={crumbs} schema={schema}>
+  <PageHero crumbs={crumbs} eyebrow={`Indexzahlen · Stand ${label(latest)}`} h1="Verbraucherpreisindex aktuell – {Indexzahlen} und Rechner" bullets={['Daten von Statistik Austria', 'Laufend aktualisiert', 'Rechner ohne Anmeldung']}>
+    <div class="answer"><b class="k">Kurz gesagt</b><p>{answer}</p></div>
+    <div class="facts" style="max-width:720px">
+      <div><b>{f1(S['2020'].months[latest])}</b><span>VPI 2020 · {label(latest)}</span></div>
+      <div><b>{f1(S['2025'].months[latest])}</b><span>VPI 2025 · {label(latest)}</span></div>
+      <div><b>{f1(rate)} %</b><span>Inflation zum Vorjahresmonat</span></div>
+    </div>
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="tool" data-vpi>
+        <div>
+          <p class="eyebrow">Wertsicherungsrechner</p>
+          <h2>Was wurde aus Ihrem Betrag?</h2>
+          <p>Betrag, Indexreihe und zwei Monate wählen – der Rechner zeigt die Veränderung laut VPI.</p>
+          <div class="tool__form">
+            <div><label class="lbl" for="v-amount">Ausgangsbetrag in Euro</label><input class="tool__in" id="v-amount" type="text" inputmode="decimal" value="1000" /></div>
+            <div><label class="lbl" for="v-base">Indexreihe laut Vertrag</label>
+              <select id="v-base">{bases.map((b) => <option value={b} selected={b === '2020'}>VPI {b}</option>)}</select></div>
+            <div class="form__row">
+              <div><label class="lbl" for="v-from">Ausgangsmonat</label><select id="v-from"></select></div>
+              <div><label class="lbl" for="v-to">Vergleichsmonat</label><select id="v-to"></select></div>
+            </div>
+          </div>
+        </div>
+        <div class="tool__res" data-vpi-out aria-live="polite"><p>Bitte JavaScript aktivieren oder die Werte aus der Tabelle unten verwenden: neuer Betrag = alter Betrag × (Index neu ÷ Index alt).</p></div>
+      </div>
+      <script type="application/json" id="vpi-data" set:html={JSON.stringify(calc)} />
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="prose" style="max-width:980px">
+        <p class="eyebrow">Monatswerte</p>
+        <h2>Indexzahlen der letzten {months.length} Monate</h2>
+        <table>
+          <thead><tr><th>Monat</th><th>VPI 2025</th><th>VPI 2020</th><th>VPI 2015</th><th>VPI 2010</th><th>Inflation</th></tr></thead>
+          <tbody>
+            {months.map((m, i) => (
+              <tr><th scope="row">{label(m)}{i === 0 ? ' (vorl.)' : ''}</th>{bases.map((b) => <td>{f1(S[b].months[m])}</td>)}<td>{f1((V.rates as any)[m])} %</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <h2>Jahresdurchschnitte</h2>
+        <table>
+          <thead><tr><th>Jahr</th><th>VPI 2020</th><th>VPI 2015</th><th>VPI 2010</th></tr></thead>
+          <tbody>{years.map((y) => <tr><th scope="row">{y}</th><td>{f1(S['2020'].years[y])}</td><td>{f1(S['2015'].years[y])}</td><td>{f1(S['2010'].years[y])}</td></tr>)}</tbody>
+        </table>
+        <p><em>Quelle: Statistik Austria, Open Data (Lizenz CC BY 4.0). Abgerufen am {new Date(V.fetched).toLocaleDateString('de-AT')}. Der VPI 2025 wird seit Jänner 2026 veröffentlicht. Alle Angaben ohne Gewähr; maßgeblich sind die Veröffentlichungen von Statistik Austria.</em></p>
+        <h2>Wofür Eigentümer die Indexzahlen brauchen</h2>
+        <ul>
+          <li><strong>Wertsicherung von Mieten:</strong> Viele Mietverträge sind an den VPI gebunden. Was seit 2026 gilt, steht im Beitrag <a href="/ratgeber/wertsicherung-mietvertrag-2026/">Wertsicherung im Mietvertrag</a>.</li>
+          <li><strong>Richtwert und Kategoriebeträge:</strong> Auch sie folgen der Inflation, zuletzt mit gesetzlichem Deckel. Die aktuellen Werte: <a href="/ratgeber/richtwert-kategoriebetraege-wien-2026/">Richtwert und Kategoriebeträge Wien</a>.</li>
+          <li><strong>Mindestrücklage im Wohnungseigentum:</strong> Sie wird alle zwei Jahre mit dem VPI angepasst. Details: <a href="/ratgeber/mindestruecklage-wohnungseigentum-2026/">Mindestrücklage 2026</a>.</li>
+          <li><strong>Verwaltungs- und Wartungsverträge:</strong> Honorare sind häufig wertgesichert. Welche Indexreihe gilt, steht im jeweiligen Vertrag.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head"><p class="eyebrow">Häufige Fragen</p><h2>Fragen zum Verbraucherpreisindex</h2></div>
+    <Faq items={faq} />
+  </div></section>
+  <Cta pos="indexzahlen" />
+</Base>

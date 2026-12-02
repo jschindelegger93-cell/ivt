@@ -28,7 +28,10 @@ const schema = [sc.article(Astro.site!, path, d), ...(d.faq.length ? [sc.faqPage
     </div>
   </PageHero>
   <section class="sec"><div class="wrap split">
-    <article class="prose"><Content /></article>
+    <article class="prose"><Content />
+      {d.sources.length > 0 && (<><h2>Quellen</h2><ul>{d.sources.map((q: any) => <li>{q.url ? <a href={q.url} target="_blank" rel="noopener">{q.name}</a> : q.name}</li>)}</ul></>)}
+      <p><em>Stand: {fmtDate(d.updated ?? d.date)}. Dieser Beitrag gibt einen Überblick und ersetzt keine Rechts- oder Steuerberatung im Einzelfall.</em></p>
+    </article>
     <div class="split__side"><SideCard pos="ratgeber" title="Fragen zu Ihrer Liegenschaft?" /></div>
   </div></section>
   {d.faq.length > 0 && (<section class="sec sec--alt"><div class="wrap"><div class="head"><p class="eyebrow">Häufige Fragen</p><h2>Kurz beantwortet</h2></div><Faq items={d.faq} /></div></section>)}

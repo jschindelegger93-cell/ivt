@@ -21,6 +21,7 @@ Das Tracking-Log unten links ist ein Demo-Panel (`SHOW_TRACKING_LOG` in `src/scr
 - `src/data/` – Firmendaten, Startseite, FAQ (im CMS bearbeitbar)
 - `src/content/` – Leistungen, Bezirksseiten, Ratgeber (Markdown)
 - `src/lib/schema.ts` – Schema.org JSON-LD (RealEstateAgent/LocalBusiness, Service, FAQPage, HowTo, Article, BreadcrumbList)
+- `scripts/update-vpi.mjs` – holt vor jedem Build die Indexzahlen von Statistik Austria (Open Data) nach `src/data/vpi.json`
 - `src/pages/llms.txt.ts`, `llms-full.txt.ts` – Inhalte für KI-Suchsysteme
 - `public/admin/` – Sveltia CMS
 
